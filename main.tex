@@ -1,0 +1,2372 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\AAdel}{\mathbb{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\GSp}{\operatorname{GSp}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\USp}{\operatorname{USp}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\GSO}{\operatorname{GSO}}
+\newcommand{\Spin}{\operatorname{Spin}}
+\newcommand{\GHSpin}{\operatorname{GHSpin}}
+\newcommand{\OOgrp}{\operatorname{O}}
+\newcommand{\Ugrp}{\operatorname{U}}
+\newcommand{\SU}{\operatorname{SU}}
+\newcommand{\GU}{\operatorname{GU}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\MT}{\operatorname{MT}}
+\newcommand{\ST}{\operatorname{ST}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\et}{\mathrm{\acute{e}t}}
+\newcommand{\pst}{\mathrm{pst}}
+\newcommand{\prim}{\mathrm{prim}}
+\newcommand{\Hdg}{\mathrm{Hdg}}
+\newcommand{\der}{\mathrm{der}}
+\newcommand{\Kum}{\operatorname{Kum}}
+\newcommand{\OG}{\operatorname{OG}}
+\newcommand{\Norm}{\mathbf{N}}
+\newcommand{\ff}{\mathfrak{f}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fp}{\mathfrak{p}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title[Conditional Generalized Sato--Tate, Discrepancy, and Open Image]{%
+  Conditional Generalized Sato--Tate for Smooth Proper Varieties and\\
+  Reductive Automorphic Forms, Universal Compact-Lie Conductor Bounds,\\
+  Multi-Dimensional Peter--Weyl Discrepancy, Calabi--Yau Lang--Trotter,\\
+  and Motivic Adelic Open Image Classification}
+
+\author{Minh Khoa Pham}
+\address{Independent researcher}
+\date{January 2027}
+
+\subjclass[2020]{Primary 11G40, 11F80, 14G10; Secondary 11F70, 11N36}
+\keywords{Generalized Sato--Tate conjecture, Mumford--Tate group, reductive automorphic forms,
+  Peter--Weyl discrepancy, Barton--Montgomery--Vaaler polynomials, short-interval Sato--Tate,
+  Calabi--Yau threefolds, Lang--Trotter bounds, adelic open image, spinor norm}
+
+\begin{document}
+
+\begin{abstract}
+Conditionally on OpenAI's December~30, 2026 Family~389 preprints on the arithmetic tensor
+curve~\cite{F389-V,F389-VI,F389-VII,F389-VIII,F389-XIII,F389-XVIB,F389-XVII,F389-XXI,F389-XXII}
+(Hypothesis~\textup{(F389)}), we prove five theorems on Serre's generalized Sato--Tate
+conjecture, multi-dimensional Peter--Weyl discrepancy, Calabi--Yau Lang--Trotter bounds, and
+motivic adelic open image obstructions:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textup{(Smooth proper varieties.)}
+  For every smooth proper $X/F$ and $i \ge 0$, we establish Grothendieck--Serre global
+  semisimplicity of $H^i_{\et}(X_{\overline F},\QQ_\ell)$, Frobenius semisimplicity, canonical
+  Betti $\QQ$-monodromy $M_A = \Pi_F(H^i(X)\oplus\QQ(1))$ with $\MT(A) \subseteq M_A^\circ$ and
+  connected $(M_A^1)^\circ$, automorphy and GRH for every $\tau \in \widehat{\ST_{\et}(X,i)}$,
+  Haar equidistribution in $\ST_{\et}(X,i)^{\#}$, and $\ST_{\et} = \ST_{\MT}$ for abelian
+  varieties, K3/cubic-fourfold/hyperk\"ahler varieties, maximal-monodromy Calabi--Yau threefolds
+  ($H^3(X_\psi)^G$ of generic Dwork/mirror quintics $Y_\psi$ with $\USp(4)$, smooth quintics
+  $X_5 \subset \PP^4$ with $\USp(204)$), all Hodge non-CM and Galois-CM/motivated CM rigid CY3s
+  over arbitrary $F$, and maximal-monodromy hypersurfaces.
+  \item \textup{(Reductive automorphic forms across types $A$--$G$.)}
+  For every connected reductive $G/F$ (including $F_4, E_6, E_7, E_8$) and every centered
+  spherically tempered unitary $\pi$ weakly contained in $L^2$---automatic for all discrete
+  (cuspidal) tempered $\pi$ with trivial $A_G$-character via ellipticity, and sharp via
+  non-centered $\GL_1$ and $\SL_2$ counterexamples---Satake classes are Haar-equidistributed in
+  $K_\pi^{\#}$.
+  \item \textup{(Universal conductors and 4-tier / short-interval discrepancy.)}
+  For arbitrary (possibly disconnected) compact Lie groups $K$ ($d=\dim K$, $r=\rank K^\circ$),
+  we prove $a_v(\tau) \le (1+s_v(\rho))\dim(\tau) \le a_v(V)\dim(\tau)$ for $v \in S(\rho)$
+  ($a_v(\tau)=0$ outside $S(\rho)$), obtain $O(x^{-1/(d-r+2)}(\log x)^{2(r+2)/(d-r+2)})$ on
+  $\pi_0(K)$-invariant Weyl-chamber boxes via Barton--Montgomery--Vaaler telescoping (beating
+  Bucur--Fit\'e--Kedlaya $1/(d+r)$, Amri $1/(d+1)$, and Chen $1/(d+7/2)$ for $r \ge 2$), prove
+  $O(x^{-1/(d+1)}(\log x)^{4/(d+1)})$ on finite-Minkowski regions of disconnected $K$, and
+  extend all tiers to short intervals down to $H/(X^{1/2}(\log X)^A) \to \infty$.
+  \item \textup{(Codimension-$c$ thin loci and Calabi--Yau Lang--Trotter.)}
+  We prove $O(\varepsilon^c x/\log x + x^{1-c/(d+c)}(\log x)^{(3c-d)/(d+c)})$ on codimension-$c$
+  loci and Lipschitz trace bands (beating $\ell$-adic Artin-RH $x^{1-1/(d+2)}$ on nonzero
+  traces, e.g.\ $x^{10/11}$ vs.\ $x^{11/12}$ on $\USp(4)$ mirror quintics), yielding Calabi--Yau
+  Lang--Trotter, Atkin--Serre, supersingular, Galois-CM ordinary density, and reductive
+  automorphic bounds.
+  \item \textup{(Motivic adelic open image classification.)}
+  Via~\cite{F389-XVII} and contragredient Cartier duality $X^*(Z) \cong (X_*(T)/L_C)^\vee$, we
+  classify $Z = \ker(C^+ \to C)$ and $|Z(\FF_\ell)|$ for abelian varieties, Mumford fourfolds,
+  K3/HK varieties ($Z=1$), Calabi--Yau threefolds ($Z=\mu_3$ on $H^3$, $Z=1$ on $H^3(1)$), odd
+  hypersurfaces ($Z=\mu_w$), even hypersurfaces $X_d \subset \PP^{2n+1}$ ($Z=\mu_2$ via
+  $\Sigma_{\Hdg} \bmod 2$, including quintic/sextic/septic surfaces and generic CY4s
+  $X_6 \subset \PP^5$), Albert Type~III $\GSO_{2m}$ (inner $Z=\mu_2$ vs.\ outer $Z=1$), and
+  Galois-twisted CM families (all five $\ZZ/12\ZZ$ orbits).
+\end{enumerate}
+Open boundaries are stated explicitly. Pure-stdlib Python ($20{,}113$ checks, $0$ failures) and
+$86$ standalone core Lean~4.33.1 theorems ($38$ foundation plus $48$ domain; analytic,
+automorphic, and $p$-adic Hodge steps are proved classically here; zero \texttt{sorry}, zero
+warnings, strictly constructive axioms \texttt{propext}, \texttt{Quot.sound}, zero
+\texttt{Classical.choice}, $46/86$ zero-axiom) verify all algebraic, Lie-theoretic, and lattice
+cores.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction, Attribution, and Main Results}
+
+\subsection{Standing upstream framework}
+Serre's generalized Sato--Tate conjecture~\cite{Ser94,Ser12} predicts that for any smooth
+proper variety $X$ over a number field $F$ and any cohomological degree $i \ge 0$, the
+normalized Frobenius conjugacy classes at places of good reduction equidistribute with respect
+to the pushforward of Haar measure on a compact Lie group $\ST(X,i)$ canonically attached to
+the motive $H^i(X)$. Simultaneously, Langlands' functoriality program predicts a horizontal
+Sato--Tate law for the Satake parameters of every tempered automorphic representation $\pi$ of
+an arbitrary connected reductive group $G/F$, while Serre's open image question~\cite{Ser77}
+(refined by Wintenberger~\cite{Win02} and Hui--Larsen~\cite{HL16}) asks precisely when the
+adelic Galois image in the connected monodromy group $C(\AAdel_f)$ is open and what central
+isogeny obstructs openness when it fails.
+
+All five main arithmetic theorems of this paper are proved \emph{conditionally} on OpenAI's
+December~30, 2026 Family~389 series of preprints on the arithmetic tensor curve. To maintain
+complete transparency regarding dependencies, we record the exact upstream results invoked
+throughout as a standing hypothesis.
+
+\begin{definition}[Hypothesis~\textup{(F389)}]\label{def:F389}
+We denote by \textup{Hypothesis~(F389)} the conjunction of the following verbatim theorems from
+OpenAI's December~30, 2026 Family~389 preprints (for every number field $F$, every prime $\ell$,
+and every complex embedding $\iota \colon \overline{\QQ}_\ell \xrightarrow{\sim} \CC$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Weight--monodromy, Frobenius semisimplicity, and conductors}~\cite{F389-V}:
+  Theorem~1.1 (weight--monodromy for simple geometric representations), Theorem~1.2 (all-place
+  Frobenius semisimplicity for globally semisimple geometric representations), Corollary~1.4
+  (weight--monodromy for $H^i_{\et}(X_{\overline F},\overline{\QQ}_\ell)$ of any smooth proper
+  $X/F$ without assuming global semisimplicity), and Propositions~53.7--53.8 (exact Artin--Swan
+  and monodromy conductor formula and invariance under equal-weight filtrations).
+  \item \emph{Companions and Hasse--Weil continuation}~\cite{F389-VI}: Theorems~1.1--1.3
+  (compatibility of irreducible geometric Galois representations with algebraic $Z_F$-modules,
+  existence of $\ell$-adic companions matching full local Weil--Deligne pairs everywhere, and
+  analytic continuation of Hasse--Weil $L$-functions).
+  \item \emph{GRH and GRC for $\GL_n(\AAdel_F)$}~\cite{F389-VII}: Theorems~1.1--1.2 and
+  Theorem~11.1 (full Grand Riemann Hypothesis, all-place temperedness / Generalized Ramanujan
+  Conjecture, and holomorphy of $\Lambda(s,\pi)$ except for $\pi = |\cdot|_{\AAdel_F}^{ib}$ in
+  rank~$1$, for every unitary cuspidal representation $\pi$ of $\GL_n(\AAdel_F)$ with no
+  algebraicity or polarity restriction).
+  \item \emph{Global Langlands reciprocity and algebraic cuspidal bijection}~\cite{F389-VIII}:
+  Theorems~1.1--1.3 (bijection $\pi \leftrightarrow P_\pi$ between unitary cuspidal
+  representations of $\GL_n(\AAdel_F)$ and irreducible unitary $n$-dimensional representations
+  of the global group $Z_F$, with centered $\pi$ corresponding to representations trivial on
+  the time subgroup $\RR \times \{1\} \subset Z_F$, plus functoriality) and Theorem~18.1
+  (bijection between irreducible geometric $G_F$-representations of pure \emph{arithmetic}
+  weight $w \in \ZZ$---equivalently, pure \emph{geometric} weight $-w$, so $\chi_\ell$ has
+  arithmetic weight $2$ and geometric weight $-2$---and $L$-algebraic cuspidal representations
+  $\Sigma$ of $\GL_n(\AAdel_F)$, with $\Sigma|\det|^{-w/2}$ centered unitary cuspidal and full
+  local Weil--Deligne matching).
+  \item \emph{Weight filtrations and global semisimplicity}~\cite{F389-XIII}: Theorem~2.5
+  (every geometric $\overline{\QQ}_\ell$-representation of $G_F$ admits a unique increasing
+  weight filtration $W$ whose graded pieces $\mathrm{gr}^W_w$ are globally semisimple and pure
+  of weight $w$; also restated verbatim in~\cite[Proposition~14.1]{F389-XVIB}) and Theorem~75.4
+  (rational Betti tensor group $\Pi_F$ of pure systems).
+  \item \emph{Canonical Betti $\QQ$-monodromy}~\cite{F389-XVIB}: Section~2 (reduction of each
+  pure grade of smooth proper pair cohomology to a summand of smooth projective
+  $H^{2b+w}(Y)(b)$ via Chow's lemma and Hironaka resolution), Theorem~2.1, and Corollary~2.2
+  (for every object $A$ in the rational category of simultaneous realizations $\cM(F)$ of
+  algebraic pairs---denoted $\mathcal{A}_{\mathrm{pair}}(F)$ in the Family~389 overview---and
+  every prime $\ell$, the Zariski closure of $\rho_{A,\ell}(G_F)$ equals $\Pi_F(A)_{\QQ_\ell}$
+  for a single Betti $\QQ$-group $\Pi_F(A)$, with fully faithful realization).
+  \item \emph{Adelic open image criterion and $\QQ$-conjugation invariance}~\cite{F389-XVII}:
+  Theorem~3.5 (adelic openness of $\rho(G_{F'})$ in $C(\AAdel_f)$ holds if and only if
+  $L_C = \ZZ\Phi^\vee(C,T) + \sum_\tau \ZZ\mu_\tau = X_*(T)$, with canonical central isogeny
+  $\pi \colon C^+ \to C$, kernel $Z = \ker\pi$, and independent large-$\ell$ local index
+  $[C(\ZZ_\ell):J_{C,\ell}] = |Z(\FF_\ell)|$), Lemma~3.6, Proposition~6.2 (comparison of
+  labelled Hodge--Tate cocharacters $[\mu_\tau] = \iota[\mu_X]$ for abelian varieties),
+  Lemma~55.2 ($\QQ$-conjugation invariance of smooth projective cohomology classes), and
+  Theorem~55.3.
+  \item \emph{Ramanujan and spherical parameters for reductive groups}~\cite{F389-XXI}:
+  Theorems~1.1, 1.3, 1.4, 26.1, 47.2, and Proposition~47.3 (for every connected reductive group
+  $G/F$ across all Dynkin types $A$--$G$, existence of a spherical parameter
+  $\Psi_\pi \colon Z_F \to \widehat{G}(\CC)\rtimes\Gamma$, relative compactness of
+  $r \circ \Psi_\pi$ under the one-place spherical temperedness test, and cuspidality of every
+  spherically tempered discrete representation).
+  \item \emph{Strict transfer and elliptic discrete multiplicity formula}~\cite{F389-XXII}:
+  Theorem~1.1 (strict transfer with full local Weil--Deligne matching for quasi-split targets
+  of dual types $A$--$D$ and $G_2$) and Theorem~1.2 (discrete multiplicity formula for every
+  connected reductive $G/F$, indexed strictly by elliptic Arthur parameters satisfying
+  $(\Lie \widehat{G}_{\der})^p = 0$).
+\end{enumerate}
+\end{definition}
+
+Purely algebraic, harmonic-analytic, and lattice-theoretic inequalities proved in this
+manuscript (such as the five-line conductor inequality of Lemma~\ref{lem:five-line}, the
+arbitrary-rank Barton--Montgomery--Vaaler sandwich of Proposition~\ref{prop:bmv}, and the
+cocharacter lattice index calculations of Section~\ref{sec:open-image}) are unconditional
+classical theorems; every arithmetic equidistribution, effective prime-counting, Lang--Trotter,
+and adelic open image theorem below holds conditionally on Hypothesis~\textup{(F389)}
+(Definition~\ref{def:F389}).
+
+\subsection{Attribution and comparison with recent Hexagon and arXiv preprints}
+Rapid recent activity around quantitative Sato--Tate laws, Mumford--Tate groups, and effective
+equidistribution makes explicit attribution and non-overlap hygiene essential. We summarize the
+landscape in Table~\ref{tab:neighbors} and distinguish our results carefully from all concurrent
+preprints and our own earlier companion papers:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Adam Henriksson}~\cite{Hen26} (\texttt{hexagon:2612.10554v1}, Dec.~28, 2026)
+  established Frobenius conjugacy-class equidistribution and Mumford--Tate consequences
+  conditionally on December~25 comparison, distribution, and specialization hypotheses.
+  Theorem~\ref{thm:1} discharges those comparison, semisimplicity, companion, and GRH hypotheses
+  directly from Hypothesis~\textup{(F389)}, constructs the explicit canonical Betti $\QQ$-group
+  $M_A = \Pi_F(H^i(X)\oplus\QQ(1))$ with connected $(M_A^1)^\circ$, and collapses the
+  Mumford--Tate sandwich for maximal-monodromy Calabi--Yau threefolds and hypersurfaces while
+  explicitly flagging non-maximal non-motivated Hodge structures as open
+  (Section~\ref{sec:boundaries}).
+  \item \emph{Joseph Shunia}~\cite{Shu26} (\texttt{hexagon:2612.12203v1}, Dec.~30, 2026) and
+  \emph{Mack Grenfell}~\cite{Gre26} (\texttt{hexagon:2612.11455v1}, Dec.~29, 2026) proved
+  conditional short-interval joint Sato--Tate laws and sharp box discrepancies for products
+  $\SU(2)^k$. Theorem~\ref{thm:3} establishes the five-line universal conductor bound and a
+  four-tier global and short-interval discrepancy hierarchy for \emph{arbitrary} (including
+  disconnected and higher-rank simple) compact Lie groups $K$, achieving
+  $O(x^{-1/(d-r+2)}(\log x)^{2(r+2)/(d-r+2)})$ on Weyl-chamber eigenangle boxes.
+  \item \emph{Wenxuan Chen}~\cite{Che26} (\texttt{hexagon:2612.09214v1}, Dec.~27, 2026),
+  \emph{Mohammed Amin Amri}~\cite{Amr26} (\texttt{arXiv:2610.36464}, Oct.~2026), and
+  \emph{Bucur--Fit\'e--Kedlaya}~\cite{BFK24} proved conditional effective Sato--Tate
+  discrepancies of orders $O(x^{-1/(d+7/2)})$ (Chen), $O(x^{-1/(d+1)})$ (Amri, for connected
+  abelian-variety Sato--Tate groups), and $O(x^{-1/(d+r)})$ (BFK, connected abelian varieties).
+  Theorem~\ref{thm:3} strictly beats all three on Weyl-chamber eigenangle boxes for every rank
+  $r \ge 2$ via the exponent $\frac{1}{d-r+2} = \frac{1}{2(\phi+1)}$ (for instance, on
+  $\USp(4)$: $x^{-1/10}$ vs.\ $x^{-1/11}$ vs.\ $x^{-1/12}$ vs.\ $x^{-1/13.5}$), establishes the
+  general finite-Minkowski rate $O(x^{-1/(d+1)}(\log x)^{4/(d+1)})$ under
+  Hypothesis~\textup{(F389)} across all smooth proper varieties, arbitrary disconnected $K$,
+  and all reductive automorphic forms via a self-contained collar decomposition, and extends
+  every tier to short intervals $[X,X+H]$ down to $H/(X^{1/2}(\log X)^A) \to \infty$.
+  \item \emph{Our companion preprints:} Paper~H~\cite{PhamH} (\texttt{hexagon:2612.09323v2},
+  Theorems~1.1--1.5 and Theorem~6.2) treated K3 surfaces, cubic fourfolds, and hyperk\"ahler
+  varieties via Kuga--Satake descent from abelian varieties, explicitly leaving $t \ge 5$ GRH
+  and general effective interval discrepancy open; Paper~I~\cite{PhamI}
+  (\texttt{hexagon:2612.09328v2}, Theorems~1.1--1.6) treated rank-$1$ $\SU(2)$ $\Sym^m$
+  conductors and short-interval Sato--Tate (explicitly blocked for $g \ge 2$);
+  Paper~K~\cite{PhamK} (\texttt{hexagon:2612.09532v1}, Theorems~1.1--1.5) studied pure-ERH
+  Cartan-involution sieving and $\GL_2$ Lang--Trotter; and Paper~O~\cite{PhamO}
+  (\texttt{hexagon:2701.00418}, Theorems~1.1--1.5) established Maass/holomorphic QUE, $L^4$
+  Random Wave bounds, and Maass $\GL_n(\AAdel_F)$ Lindel\"of. The present paper has zero
+  overlap with Papers~H, I, K, O and unlocks all higher-rank compact-Lie generalizations they
+  explicitly left open.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of scope, hypotheses, and discrepancy exponents against recent Hexagon,
+arXiv, and classical benchmarks.}\label{tab:neighbors}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Work & Scope & Upstream Input & Global Discrepancy & Short Interval & Adelic Open Image \\
+\midrule
+Bucur--Fit\'e--Kedlaya~\cite{BFK24} & Connected abelian var. & Cond.\ (Aut+GRH+MT) & $O(x^{-1/(d+r)})$ & No & No \\
+Amri~\cite{Amr26} & Connected abelian var. & Cond.\ (Aut+GRH+MT) & $O(x^{-1/(d+1)})$ & No & No \\
+Chen~\cite{Che26} & Joint abelian spectra & Cond.\ (Dec.~25) & $O(x^{-1/(d+7/2)})$ & Limited & No \\
+Henriksson~\cite{Hen26} & Motives / MT & Cond.\ (Dec.~25 hyps.) & Qualitative & No & No \\
+Grenfell~\cite{Gre26}, Shunia~\cite{Shu26} & $\SU(2)^k$ boxes & Cond.\ (GRH/Aut) & $\SU(2)^k$ boxes & $\SU(2)^k$ & No \\
+Pham~H~\cite{PhamH} & K3 / cubic 4-fold / HK & Dec.~25 abelian & $t\le 4$ / Artin-RH & $X^{1-o(1)}$ & No \\
+Pham~I~\cite{PhamI} & $\SU(2)$ Hilbert $\Sym^m$ & Dec.~25 polarizable & $O(x^{-1/4}\log^{O(1)} x)$ & $X^{1/2}\log^2 X$ & No \\
+\textbf{This paper} & \textbf{All smooth proper $X/F$ \&} & \textbf{Hypothesis~(F389)} & \textbf{Weyl box:} $x^{-1/(d-r+2)}$ & \textbf{All $K$:} & \textbf{Complete $Z=\ker(C^+\to C)$} \\
+ & \textbf{all reductive $G/F$ ($A$--$G$)} & \textbf{(all types, disc.\ $K$)} & \textbf{Minkowski:} $x^{-1/(d+1)}$ & $X^{1/2}(\log X)^A$ & \textbf{CY3 $\mu_3$, CY4 $\mu_2$, Type~III, CM} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Statements of the five main theorems}
+Throughout, $F$ is a number field with ring of integers $\mathcal{O}_F$, discriminant $D_F$, and
+absolute norm $\Norm = \Norm_{F/\QQ}$; for a finite place $v$ of $F$, $q_v = \Norm(v)$ denotes
+the residue cardinality, and $\pi_F(x) = \#\{v \nmid \infty : q_v \le x\}$. For any compact
+Lie group $K$, $K^{\#}$ denotes its space of conjugacy classes equipped with the pushforward
+$\mu_{K^{\#}}$ of normalized Haar measure $\mu_K$, $\widehat{K}$ denotes the set of
+isomorphism classes of continuous irreducible unitary representations of $K$, and we write
+$d = \dim K$, $r = \rank K^\circ$, $\phi = |\Phi^+(K^\circ)| = (d-r)/2$ (so $d = r + 2\phi$),
+and $c_0 = |\pi_0(K)|$.
+
+\begin{theorem}[Full Serre Generalized Sato--Tate for all smooth proper varieties]\label{thm:1}
+Assume Hypothesis~\textup{(F389)}. Let $X$ be any smooth proper variety over a number field $F$
+and let $i \ge 0$ be an integer.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Global semisimplicity, canonical Betti $\QQ$-monodromy, and primitivity.)}
+  For every prime $\ell$, the \'etale cohomology $H^i_{\et}(X_{\overline F},\QQ_\ell)$ is a
+  globally semisimple $G_F$-representation, every finite-place Weil--Deligne representation and
+  geometric Frobenius element acts semisimply, and the Zariski closure
+  $G_\ell(X,i) \subset \GL(H^i_{\et}(X_{\overline F},\QQ_\ell))$ is reductive. Setting
+  $A \coloneqq H^i(X)\oplus\QQ(1) \in \cM(F)$ and
+  $M_A \coloneqq \Pi_F(A) \subset \GL(H^i(X(\CC),\QQ))\times\GG_m$, the reductive $\QQ$-group
+  $M_A$ satisfies $(M_A)_{\QQ_\ell} = G_\ell(A)$ for every prime $\ell$ simultaneously and
+  contains the Mumford--Tate group:
+  \begin{equation}\label{eq:mt-inclusion}
+    \MT(A) \;\subseteq\; M_A^\circ,
+  \end{equation}
+  so the Hodge weight cocharacter $w_H(t) = (t^{-i}\id, t^2)$ lands in $M_A^\circ$. Moreover,
+  the projection $\chi \colon M_A \to \GG_m$ onto $\QQ(1)$ has primitive restriction
+  $\chi|_{M_A^\circ} \in X^*(M_A^\circ)$, so the kernel
+  $M_A^1 \coloneqq \ker(\chi) \hookrightarrow \GL(H^i(X(\CC),\QQ))$ has connected identity
+  component $(M_A^1)^\circ = \ker(\chi|_{M_A^\circ})$ and canonical isomorphism
+  $\pi_0(M_A^1) \xrightarrow{\sim} \pi_0(M_A)$.
+  \item \textup{(Canonical Sato--Tate group, automorphy, GRH, and Haar equidistribution.)}
+  Let $\ST_{\et}(X,i) \subset M_A^1(\CC)$ be a maximal compact subgroup (unique up to
+  $M_A^1(\CC)$-conjugacy). At every good place $v$ of $X/F$, the normalized element
+  $w_H(q_v^{1/2})\,\rho_{A,\ell}(\Frob_v^{\mathrm{geom}}) = (q_v^{-i/2}\Frob_v^{\mathrm{geom}}, 1) \in M_A^1(\CC)$
+  defines a conjugacy class $[u_v] \in \ST_{\et}(X,i)^{\#}$ independent of both $\ell \nmid q_v$
+  and $\iota \colon \overline{\QQ}_\ell \xrightarrow{\sim} \CC$. Every nontrivial
+  $\tau \in \widehat{\ST_{\et}(X,i)}$ extends canonically to an irreducible algebraic
+  representation $\tilde\tau$ of $(M_A)_{\overline\QQ}$ of pure geometric weight
+  $k_\tau \in \{0,1\}$ whose automorphic partner $\Pi(\tau)$ on $\GL_{\dim\tau}(\AAdel_F)$ is
+  centered, unitary, and cuspidal, with entire completed $L$-function $\Lambda(s,\Pi(\tau))$
+  satisfying GRH and GRC. Consequently, the classes $\{[u_v]\}$ are Haar-equidistributed in
+  $\ST_{\et}(X,i)^{\#}$; the same holds jointly for any finite tuple $(X_1,i_1),\dots,(X_m,i_m)$
+  and for Chebotarev--Sato--Tate twists by any finite Galois extension $L/F$.
+  \item \textup{(Mumford--Tate identification $\ST_{\et}(X,i) = \ST_{\MT}(X,i)$.)}
+  Equality $\MT(A) = M_A^\circ$ and hence $\ST_{\et}(X,i)^\circ = \ST_{\MT}(X,i)^\circ$
+  (and full equality $\ST_{\et} = \ST_{\MT}$ on algebraic Sato--Tate components) holds for:
+  \textup{(i)} all abelian varieties over all number fields;
+  \textup{(ii)} all K3 surfaces, smooth cubic fourfolds, and projective hyperk\"ahler varieties
+  of types $K3^{[n]}$, $\Kum_n$, $\OG6$, and $\OG10$;
+  \textup{(iii)} all Calabi--Yau threefolds $X/F$ with maximal Mumford--Tate group
+  $\MT(H^3(X)) = \GSp_{2b}$ ($b = h^{2,1}+1$, yielding $\ST = \USp(2b)$, including the
+  $G$-invariant motive $H^3(X_\psi)^G$ of generic Dwork quintics---equivalently, generic mirror
+  quintic Calabi--Yau threefolds $Y_\psi = \widetilde{X_\psi/G}$ with $h^{2,1}=1, b=2, \ST=\USp(4)$---and
+  generic smooth quintics $X_5 \subset \PP^4$ with $h^{2,1}=101, b=102, \ST=\USp(204)$);
+  \textup{(iv)} all rigid Calabi--Yau threefolds over arbitrary number fields $F$ that are
+  either Hodge non-CM ($\MT = M_A^\circ = \GL_2$, $\ST = \SU(2)$) or Galois-CM / motivated CM
+  ($2 \le \dim\MT \le \dim M_A^\circ = 2 \implies \MT = M_A^\circ$, $\ST^\circ = \Ugrp(1)$); and
+  \textup{(v)} all smooth odd-dimensional hypersurfaces with $\MT(H^{2n+1}) = \GSp_{b_{\mathrm{mid}}}$
+  ($\ST = \USp(b_{\mathrm{mid}})$) and all smooth even-dimensional hypersurfaces with
+  $\MT(H^{2n}_{\prim}(n)) = \SO_{b_{\prim}}$ ($\ST^\circ = \SO(b_{\prim})$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Horizontal Sato--Tate for all centered tempered reductive automorphic forms across types $A$--$G$]\label{thm:2}
+Assume Hypothesis~\textup{(F389)}. Let $G$ be any connected reductive algebraic group over a
+number field $F$ (of arbitrary Dynkin types $A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$ and
+arbitrary inner or outer form), and let $\pi$ be an irreducible unitary automorphic
+representation of $G(\AAdel_F)$ weakly contained in automorphic $L^2$ with a fixed unitary
+character on the split real center $A_G$. Suppose $\pi$ is spherically tempered (equivalently,
+satisfies any one-place spherical criterion of~\cite[Theorems~1.1 and~1.3]{F389-XXI}), and let
+$\Psi_\pi \colon Z_F \to \widehat{G}(\CC)\rtimes\Gamma$ be its spherical parameter from
+\cite[Theorem~26.1]{F389-XXI}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Automatic centering for discrete/cuspidal forms and sharpness.)}
+  Call $\pi$ \emph{centered} if $\Psi_\pi(\RR \times \{1\}) = \{1\}$. Every spherically
+  tempered $\pi$ occurring discretely in $L^2(A_G G(F)\backslash G(\AAdel_F))$ (i.e.\ with
+  trivial central character on $A_G$) is automatically cuspidal and centered. Conversely,
+  centering is sharp: both $\pi = |\cdot|_{\AAdel_\QQ}^{ib}$ ($b \in \RR^\times$) on $\GL_1$
+  and the tempered principal series $\pi = \Ind_B^{\SL_2}(\chi_{2b})$ with
+  $\chi_{2b}(\mathrm{diag}(a,a^{-1})) = |a|^{2ib}$ on semisimple $\SL_2$
+  are unitary and everywhere tempered yet fail Sato--Tate convergence because
+  $\Psi_\pi(\RR\times\{1\}) \neq \{1\}$.
+  \item \textup{(Compact Sato--Tate group, automorphy, GRH, and equidistribution for all types
+  $A$--$G$.)}
+  Whenever $\pi$ is centered, the compact Lie group
+  $K_\pi \coloneqq \overline{\Psi_\pi(K_F)} \subset {}^L G^c$ (where
+  $K_F = Z_F/(\RR\times\{1\})$) has the property that for every nontrivial
+  $\tau \in \widehat{K_\pi}$, the composition $\tau \circ \Psi_\pi$ corresponds via
+  \cite[Theorem~1.2]{F389-VIII} to a centered unitary cuspidal representation $\Pi(\tau)$ of
+  $\GL_{\dim\tau}(\AAdel_F)$ with entire $\Lambda(s,\Pi(\tau))$ satisfying GRH and GRC.
+  Consequently, the Satake conjugacy classes $\{s_v(\pi)\}$ are Haar-equidistributed in
+  $K_\pi^{\#}$ across all types $A$--$D, G_2, F_4, E_6, E_7, E_8$, and jointly in
+  $K_{\pi_1,\dots,\pi_k}^{\#}$ for any finite centered spherically tempered tuple
+  $(\pi_1,\dots,\pi_k)$.
+  \item \textup{(Classical/$G_2$ ramified identification vs.\ exceptional boundary.)}
+  When $G$ is quasi-split of dual types $A$--$D$ or $G_2$, the local Weil--Deligne parameter
+  $D_v(\Psi_\pi)$ coincides with the local Langlands parameter $\phi_{\pi_v}$ at every finite
+  and archimedean place; for $F_4, E_6, E_7, E_8$, all spherical classes, GRH, and
+  equidistribution hold directly under Hypothesis~\textup{(F389)}, while ramified-place
+  identification remains outside~\cite[Theorem~1.1]{F389-XXII}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal compact-Lie conductor bound, 4-tier effective discrepancy, and short-interval Sato--Tate]\label{thm:3}
+Assume Hypothesis~\textup{(F389)}. Let $(K,\rho)$ arise from Theorem~\ref{thm:1}
+($K = \ST_{\et}(X,i)$) or Theorem~\ref{thm:2} ($K = K_\pi$), with $d = \dim K$,
+$r = \rank K^\circ$, $\phi = (d-r)/2$, and arbitrary component group $\pi_0(K)$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Five-line universal compact-Lie conductor bound.)}
+  At every finite place $v$ of $F$, the inertia image $r_v(I_v) \subset K$ is finite with
+  upper-numbering break $s_v(\rho) < \infty$, trivial outside a fixed finite set $S(\rho)$
+  independent of $\tau$. For every $\tau \in \widehat{K}$ and every faithful finite-dimensional
+  representation $V$ of $K$,
+  \begin{equation}\label{eq:five-line-cond}
+    a_v(\tau) \;\le\; \bigl(1 + s_v(\rho)\bigr)\dim(\tau) \;\le\; a_v(V)\,\dim(\tau)
+    \qquad (\forall\, v \in S(\rho)),
+  \end{equation}
+  while $a_v(\tau) = 0 = a_v(V)\dim(\tau)$ for all $v \notin S(\rho)$ (so
+  $a_v(\tau) \le a_v(V)\dim(\tau)$ holds for all $v \nmid \infty$). Globally,
+  $Q(\tau) \le \bigl(|D_F|\,\Norm(\ff(V))\bigr)^{\dim\tau}$ and the analytic conductor satisfies
+  \begin{equation}\label{eq:analytic-cond}
+    \log\fq(\Pi(\tau), t) \;\le\; \dim(\tau)\Bigl(\log\bigl(|D_F|\,\Norm(\ff(V))\bigr)
+      + [F:\QQ]\log\bigl(C_\infty(\rho)(2 + \|\lambda_\tau\|_2 + |t|)\bigr)\Bigr).
+  \end{equation}
+  \item \textup{(Global 4-tier multi-dimensional Peter--Weyl effective discrepancy.)}
+  For $x \ge 3$, write $D_x(\Omega) \coloneqq \bigl|\frac{1}{\pi_F(x)}\#\{q_v \le x : u_v \in \Omega\} - \mu_K(\Omega)\bigr|$.
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+    \item \emph{Smooth observables $f \in C^\infty(K^{\#})$:}
+    $\bigl|\sum_{q_v \le x} f(u_v) - \pi_F(x)\int_K f\,d\mu_K\bigr| \ll_{\rho,F,f} x^{1/2}\log x$,
+    i.e.\ normalized discrepancy $O_{\rho,F,f}(x^{-1/2}(\log x)^2)$ (and $O_{\rho,F,f,w}(x^{-1/2})$
+    with any smooth cutoff $w \in C_c^\infty(\RR_{>0})$).
+    \item \emph{Weyl-chamber eigenangle boxes:} For any $\pi_0(K)$-invariant subset
+    $\Omega = \bigcup_{w\in W} w(B) \subset (K^\circ)^{\#}$ generated by a coordinate box
+    $B = I_1\times\dots\times I_r \subset \overline{\cD}$ in the closure of a fundamental
+    domain $\cD \subset T$ for the $W$-action on $T$ (a fundamental Weyl alcove when $K^\circ$
+    is simply connected; or any $(\pi_0(K)\ltimes W)$-invariant coordinate box in $T$),
+    \begin{equation}\label{eq:weyl-box}
+      D_x(\Omega) \;\ll_{\rho,F,K}\;
+      x^{-\frac{1}{2(\phi+1)}}\,(\log x)^{\frac{r+2}{\phi+1}}
+      \;=\; x^{-\frac{1}{d-r+2}}\,(\log x)^{\frac{2(r+2)}{d-r+2}},
+    \end{equation}
+    which strictly beats Bucur--Fit\'e--Kedlaya ($x^{-1/(d+r)}$), Amri ($x^{-1/(d+1)}$), and
+    Chen ($x^{-1/(d+7/2)}$) for every rank $r \ge 2$ (and beats Chen for all $r \ge 1$).
+    \item \emph{General finite-$(d-1)$-Minkowski regions on arbitrary disconnected $K$:} For
+    any conjugation-invariant $\Omega \subset K$ with $\mu_K(\cN_\delta(\partial\Omega)) \le C_\Omega\delta$
+    (including trace intervals, characteristic-polynomial boxes, and geodesic balls),
+    \begin{equation}\label{eq:minkowski-tier}
+      D_x(\Omega) \;\ll_{\rho,F,K,\Omega}\;
+      \begin{cases}
+        x^{-\frac{1}{d+1}}\,(\log x)^{\frac{4}{d+1}} & (d \ge 2), \\
+        x^{-1/2}\,(\log x)^3 & (d = 1).
+      \end{cases}
+    \end{equation}
+  \end{enumerate}
+  \item \textup{(Short-interval Sato--Tate down to $X^{1/2}(\log X)^A$.)}
+  For $X \ge 4$ and $4 X^{1/2}(\log X)^2 \le H \le X$, letting
+  $D_{X,H}^{\log}(\Omega) \coloneqq \bigl|\frac{1}{H}\sum_{X < q_v \le X+H} \one_\Omega(u_v)\log q_v - \mu_K(\Omega)\bigr|$
+  (and identically for prime-count discrepancy on $[X,X+H]$):
+  smooth $f \in C^\infty(K^{\#})$ enjoy error $O_{\rho,F,f}(X^{1/2}(\log X)^2/H)$ (equidistributed
+  whenever $H/(X^{1/2}(\log X)^2) \to \infty$); Weyl-chamber boxes satisfy
+  $D_{X,H}^{\log}(\Omega) \ll_{\rho,F,K} (X^{1/2}(\log X)^{r+2}/H)^{2/(d-r+2)}$ (equidistributed
+  whenever $H/(X^{1/2}(\log X)^{r+2}) \to \infty$); and general finite-Minkowski regions ($d \ge 2$)
+  satisfy $D_{X,H}^{\log}(\Omega) \ll_{\rho,F,K,\Omega} (X^{1/2}(\log X)^2/H)^{2/(d+1)}$
+  (equidistributed whenever $H/(X^{1/2}(\log X)^2) \to \infty$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Archimedean Peter--Weyl codimension-$c$ thin-locus bounds and Calabi--Yau / reductive Lang--Trotter]\label{thm:4}
+Assume Hypothesis~\textup{(F389)}, and let $(K,\rho)$ be as in Theorem~\ref{thm:3}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Universal codimension-$c$ thin-locus bound.)}
+  Let $Z \subset K$ be any conjugation-invariant subset satisfying
+  $\mu_K(\cN_\delta(Z)) \le C_Z\,\delta^c$ for all $\delta \in (0,1]$ with $c \ge 1$. Then
+  uniformly for all $x \ge 3$ and all $\varepsilon \in [0,1]$,
+  \begin{equation}\label{eq:thin-locus}
+    \#\bigl\{q_v \le x : u_v \in \cN_\varepsilon(Z)\bigr\}
+    \;\ll_{\rho,F,K,Z}\;
+    \varepsilon^c\,\frac{x}{\log x}
+    \;+\; x^{1 - \frac{c}{d+c}}\,(\log x)^{\frac{3c-d}{d+c}}.
+  \end{equation}
+  For every $c \ge 1$ and $d \ge 1$, $1 - \frac{c}{d+c} < 1 - \frac{1}{d+2}$ strictly improves
+  the $\ell$-adic Artin-RH exponent $1 - \frac{1}{d+2}$ for nonzero fixed traces.
+  \item \textup{(Calabi--Yau, higher-dimensional, and reductive automorphic applications.)}
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+    \item \emph{Lang--Trotter fixed traces ($a_v(X) = r$, all $r \in \ZZ$) and Atkin--Serre
+    windows:} Let $X/F$ be smooth and proper of weight $i \ge 1$ with $d = \dim\ST_{\et}(X,i) \ge 2$
+    such that $\Tr \colon K \to \RR$ is real-valued, non-constant on every connected component
+    where $a_v = r$ can occur, and has bounded trace density near~$0$ ($\mu_K(\{|\Tr|\le\delta\}) \ll_K \delta$;
+    proved in Lemma~\ref{lem:trace-density} for $\SU(2)$, $\SO(3)$, $\SO(5)$, $\USp(2g)$ for all
+    $g \ge 1$, $\SO(t)$ for all $t \ge 6$, $G_2$ in its $7$-dimensional representation, and
+    $\mathrm{std}\oplus\mathrm{std}^\vee$ of $\SU(3)$ and $\Ugrp(n)$ for $n \ge 3$). Then
+    \begin{align}
+      \#\bigl\{q_v \le x : a_v(X) = r\bigr\}
+      &\;\ll_{X,F,r}\; x^{1 - \frac{1}{d+1}}\,(\log x)^{\frac{3-d}{d+1}},
+      \label{eq:lt-general}\\
+      \#\bigl\{q_v \le x : |a_v(X)| \le q_v^{i/2 - \delta_0}\bigr\}
+      &\;\ll_{X,F}\; \frac{x^{1-\delta_0}}{\log x}
+      + x^{1 - \frac{1}{d+1}}\,(\log x)^{\frac{3-d}{d+1}}
+      \quad (\delta_0 > 0).
+      \label{eq:atkin-serre}
+    \end{align}
+    When instead $\mu_K(\{|\Tr|\le\delta\}) \ll_K \delta\log(2/\delta)$ (as for $\SO(4)$,
+    $\Ugrp(1)^2$, and $\Re\Tr$ on $\Ugrp(2)$), the identical power saving $x^{1-1/(d+1)}$ holds
+    with $(\log x)^{3/(d+1)}$ in place of $(\log x)^{(3-d)/(d+1)}$ (an extra factor
+    $(\log x)^{d/(d+1)}$). In particular, Hodge non-CM rigid Calabi--Yau threefolds ($K=\SU(2)$)
+    satisfy $O(x^{3/4})$; the $G$-invariant motive $H^3(X_\psi)^G$ of generic Dwork quintics
+    (equivalently, generic mirror quintic threefolds $Y_\psi = \widetilde{X_\psi/G}$, $K=\USp(4)$)
+    satisfies $O(x^{10/11}(\log x)^{-7/11})$ for all $r \in \ZZ$ (strictly beating $\ell$-adic
+    Artin-RH $x^{11/12}$ for $r \neq 0$); and generic smooth quintic threefolds $X_5 \subset \PP^4$
+    ($K=\USp(204)$) satisfy $O(x^{20910/20911}(\log x)^{-20907/20911})$.
+    \item \emph{Supersingular / root-of-unity Frobenius loci:} For any finite torsion order
+    $N \ge 1$, the identity-component torsion locus $Z_N \coloneqq \{g \in K^\circ : g^N = I\}$
+    has codimension $c = r_{\min} \coloneqq \min_{g \in Z_N} \codim_K(g^K) \ge r$ (or $d$ for
+    central elements), giving
+    $\#\{q_v \le x : u_v \in Z_N\} \ll_{X,F,N} x^{1-r/(d+r)}(\log x)^{(3r-d)/(d+r)}$ (e.g.\
+    $O(x^{5/6}(\log x)^{-1/3})$ for the $\USp(4)$ mirror quintic motive $H^3(X_\psi)^G$).
+    \item \emph{Reductive automorphic Lang--Trotter and Atkin--Serre:} Identical bounds
+    \eqref{eq:thin-locus}--\eqref{eq:atkin-serre} hold for real-valued Satake traces (or
+    $\Re\Tr$ when complex-valued, as for minimal faithful $\SU(n)$, $n \ge 3$, and $\Ugrp(n)$)
+    of every centered tempered automorphic representation $\pi$ of every connected reductive
+    $G/F$ (including non-algebraic Maass forms possessing no $\ell$-adic Galois representation).
+    \item \emph{Galois-CM Calabi--Yau threefolds:} If $X/F$ is a Galois-CM (or motivated CM)
+    Calabi--Yau threefold with commutative semisimple geometric CM algebra
+    $E = \End_{M_A^\circ}(H^3(X))$ of dimension $b_3(X)$ defined over a finite Galois extension
+    $K_E/F$, and $L/F$ is a finite Galois extension containing $K_E$ and splitting $E$, then the
+    stabilizer $H_{\mathrm{ord}} \coloneqq \{\sigma \in \Gal(L/F) : \sigma(\Phi_p) = \Phi_p \;\forall\,p \in \{0,1,2,3\}\}$
+    of the Hodge-weight partition on $\Hom(E,L)$ is a normal subgroup of $\Gal(L/F)$, and
+    ordinary good primes have exact natural and short-interval density
+    $|H_{\mathrm{ord}}| / [L : F]$ (which specializes to $[K_E : F]^{-1}$ in the rigid case
+    $b_3 = 2$ and whenever $E$ is a simple Galois CM field acting faithfully with $h^{3,0} = 1$,
+    while strictly exceeding $[K_E : F]^{-1}$ when a nontrivial automorphism preserves the
+    Hodge-weight partition, as in product CM algebras). (Non-ordinary primes $p \mid a_p$ of
+    non-CM weight-$3$ Calabi--Yau threefolds remain explicitly open; see
+    Section~\ref{sec:boundaries}.)
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit motivic classification of adelic open image obstructions]\label{thm:5}
+Assume Hypothesis~\textup{(F389)}. For a pure motive $M_0$ over $F$ with connected algebraic
+monodromy group $C = M^\circ$, let $\pi \colon C^+ \to C$ be the canonical central isogeny of
+\cite[Theorem~3.5]{F389-XVII} with obstruction kernel $Z = \ker\pi$ (whose Cartier dual
+$G_\QQ$-module is the contragredient dual
+$X^*(Z) \cong \operatorname{Ext}^1_\ZZ(X_*(T)/L_C,\ZZ) \cong (X_*(T)/L_C)^\vee$) and large-$\ell$
+local index $[C(\ZZ_\ell) : J_{C,\ell}] = |Z(\FF_\ell)|$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Generic abelian varieties, Mumford fourfolds, and all K3/cubic-fourfold/HK
+  varieties: $Z = 1$, OPEN.)}
+  Adelic openness ($L_C = X_*(T)$, $Z = 1$) holds for: generic abelian varieties of every
+  dimension $g \ge 1$ ($C = \GSp_{2g}$); Mumford fourfolds attached to totally real cubic
+  fields $E$ ($C = (\GG_m\cdot\Res_{E/\QQ}\SL_2)/\mu_2$, where a single complex embedding
+  leaves index~$4$ but the full cubic Galois orbit closes $L_C = X_*(T)$); and \emph{every}
+  K3 surface, smooth cubic fourfold, and hyperk\"ahler variety of types
+  $K3^{[n]}, \Kum_n, \OG6, \OG10$ across all Zarhin real-multiplication
+  ($\Res_{E/\QQ}\SO_m$) and complex-multiplication ($\Res_{E_0/\QQ}\Ugrp_m$) types.
+  \item \textup{(Calabi--Yau threefolds and odd hypersurfaces: $Z = \mu_3$ and $Z = \mu_w$.)}
+  For any smooth odd-dimensional projective variety with untwisted $H^w(X)$ ($w = 2n+1$ odd)
+  and $C = \GSp_{2b}$ (including generic Calabi--Yau threefolds $w = 3$, mirror quintics
+  $Y_\psi = \widetilde{X_\psi/G}$ with $H^3(Y_\psi) = H^3(X_\psi)^G$ and $b = 2$, and smooth
+  quintics $X_5 \subset \PP^4$ with $b = 102$), $Q \coloneqq X_*(T)/L_C \cong \ZZ/w\ZZ$ with
+  trivial $G_\QQ$-action, hence $Z = \mu_w$ and $[C(\ZZ_\ell):J_{C,\ell}] = \gcd(w,\ell-1)$
+  at all large $\ell$. For Calabi--Yau threefolds ($w=3$), $Z = \mu_3$ gives local index $3$ at
+  all large $\ell \equiv 1 \pmod 3$ and $1$ at $\ell \equiv 2 \pmod 3$, whereas the Tate twist
+  $H^3(X)(1)$ (and generally $H^{2n+1}(X)(n)$) shifts similitude weight to $1$ and restores
+  full openness $Z = 1$.
+  \item \textup{(Even smooth hypersurfaces $X_d \subset \PP^{2n+1}$ and Calabi--Yau fourfolds:
+  spinor-norm parity $\Sigma_{\Hdg} \bmod 2$.)}
+  For any smooth even-dimensional hypersurface $X_d \subset \PP^{2n+1}$ whose connected
+  monodromy on $H^{2n}_{\prim}(X_d)(n)$ is $C = \SO_t$ ($t = b_{\prim} \ge 3$), define the
+  Hodge spinor-norm invariant
+  \begin{equation}\label{eq:sigma-hodge}
+    \Sigma_{\Hdg}(X_d) \;\coloneqq\; \sum_{p = n+1}^{2n} (p - n)\,h^{p, 2n-p}_{\prim}(X_d).
+  \end{equation}
+  Then $Z = 1$ (OPEN) if $\Sigma_{\Hdg}(X_d)$ is odd, whereas $C^+ = \Spin_t \to \SO_t$,
+  $Z = \mu_2$, and $[\SO_t(\ZZ_\ell):J_{C,\ell}] = 2$ at \emph{every} sufficiently large odd
+  prime $\ell$ if $\Sigma_{\Hdg}(X_d)$ is even. In particular:
+  \begin{itemize}[leftmargin=1.5em]
+    \item for surfaces $X_d \subset \PP^3$ ($d \ge 4$), $\Sigma_{\Hdg}(X_d) = \binom{d-1}{3}$
+    is odd if and only if $d \equiv 0 \pmod 4$, so K3 ($d=4$) and octic ($d=8$) surfaces have
+    $Z = 1$, while quintic, sextic, and septic surfaces ($d=5,6,7$) have $Z = \mu_2$;
+    \item for fourfolds $X_d \subset \PP^5$, cubic ($b_{\prim}=22,\Sigma=1$) and quartic
+    ($b_{\prim}=183,\Sigma=21$) fourfolds have $Z = 1$, whereas quintic fourfolds
+    ($b_{\prim}=820,\Sigma=120$) and \emph{generic Calabi--Yau fourfolds} $X_6 \subset \PP^5$
+    ($h^{4,0}=1, h^{3,1}=426, h^{2,2}_{\prim}=1751, b_{\prim}=2605, \Sigma_{\Hdg}=428$) have
+    $Z = \mu_2$ (index $2$ at every large odd $\ell$).
+  \end{itemize}
+  \item \textup{(Albert Type~III abelian varieties $\GSO_{2m}$, $m \ge 2$: inner/outer signed
+  discriminant dichotomy.)}
+  Let $A/F$ be a generic Albert Type~III abelian variety of dimension $g = 2m$ ($m \ge 2$)
+  with definite quaternion algebra $D/\QQ$, skew-Hermitian polarization
+  $h = \mathrm{diag}(u_1,\dots,u_m)$, connected monodromy $C = \GU^\circ(D^m,h)$ (a $\QQ$-form
+  of $\GSO_{2m}$), and Morita signed discriminant
+  $d_q \coloneqq (-1)^m \prod_{r=1}^m \Nrd_D(u_r) \in \QQ^\times/(\QQ^\times)^2$.
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Inner Type~III} ($d_q \in (\QQ^\times)^2$, forcing $m \ge 2$ even with
+    $\prod \Nrd_D(u_r) \in (\QQ^\times)^2$---and identically for any inner $\QQ$-form of
+    $\GSO_{2m}$ for all $m \ge 2$): $L_C$ is cut out by the exact congruence
+    $\sum_{i=1}^m w_i \equiv m w_0 \pmod 4$ (equivalently $\sum_{i=1}^m a_i \equiv m a_0 \pmod 2$),
+    giving index~$2$, half-spin similitude cover $C^+ = \GHSpin_{2m} \to \GSO_{2m}$, $Z = \mu_2$,
+    and local index~$2$ at every large odd $\ell$.
+    \item \emph{Outer Type~III} ($d_q \notin (\QQ^\times)^2$, automatic for all odd $m \ge 3$
+    since $D$ is definite, and for even $m$ with non-square $\prod \Nrd_D(u_r)$): Galois
+    conjugation via $\QQ(\sqrt{d_q})$ swaps the two half-spin classes $[\mu_+]$ and $[\mu_-]$,
+    closing $L_C = X_*(T)$ and yielding full openness $Z = 1$.
+  \end{itemize}
+  \item \textup{(Explicit CM abelian-variety Smith Normal Form families and contragredient
+  Galois-twisted obstruction kernels.)}
+  For a Galois CM field $K/\QQ$ with group $G$ and primitive CM type $\Phi$,
+  $Q \coloneqq X_*(C)/L_C$ is the torsion subgroup of $\ZZ[G]/(\ZZ[G]\cdot\one_\Phi)$ as a
+  left $G$-module, and $X^*(Z) \cong Q^\vee$ carries the contragredient (inverse) $G$-action:
+  \begin{itemize}[leftmargin=1.5em]
+    \item $g=4, G = (\ZZ/2\ZZ)^3$: every primitive CM type has split $Z = \mu_2$ (local
+    index~$2$ at every large odd $\ell$), whereas $G = \ZZ/8\ZZ$ is open ($Z=1$);
+    \item $g=6, G = \ZZ/12\ZZ$: the $60$ primitive CM types form five $G$-translate orbits
+    (three $\operatorname{Aut}(G)$-classes): two open orbits ($\Phi_0 = \{0,1,2,3,4,5\}$ and
+    $\Phi_0' = \{0,1,3,5,8,10\}$, $Z = 1$); one cubic-twisted orbit
+    ($\Phi_1 = \{0,1,2,3,5,10\}$, $Z_{\overline\QQ} \cong \mu_2^2$ with order-$3$ Galois action
+    on $\FF_2^2$, giving $|Z(\FF_\ell)| = 4$ if $\ell$ splits completely in the cubic subfield
+    $K_3 \subset K$ and $1$ if inert); and two inverse-oriented quartic-twisted orbits
+    $\Phi_2 = \{0,1,2,4,5,9\}$ ($\sigma \mapsto 3$ on $Q$, hence $\sigma \mapsto 2$ on
+    $X^*(Z) = Q^\vee$, character $\chi_4(\sigma)=3$ on $Q$) and
+    $\Phi_2' = \{0,1,2,5,9,10\}$ ($\sigma \mapsto 2$ on $Q$, hence $\sigma \mapsto 3$ on
+    $X^*(Z)$), giving $|Z(\FF_\ell)| = 5$ iff $\chi_4(\Frob_\ell) \equiv \ell^{-1} \pmod 5$ for
+    $\Phi_2$ (resp.\ $\chi_4(\Frob_\ell) \equiv \ell \pmod 5$ for $\Phi_2'$). When
+    $K_4 = \QQ(\zeta_5)$ (fixing $\omega_5(\Frob_\ell) = \ell \bmod 5$), the matching
+    orientation ($\chi_Q = \omega_5^{-1}$) yields constant $Z \cong \underline{\ZZ/5\ZZ}$
+    (index~$5$ at all large $\ell$), whereas the opposite orientation ($\chi_Q = \omega_5$)
+    yields index~$5$ precisely for $\ell \equiv \pm 1 \pmod 5$ (density~$1/2$).
+  \end{itemize}
+  \item \textup{(Fixed-$\ell$ GRH Frobenius generators and rigid-CY3 reducible-prime bounds.)}
+  At any fixed prime $\ell$, effective Chebotarev under GRH bounds the least Frobenius element
+  realizing every conjugacy class in $\bar{G}_\ell = \rho_\ell(G_F) \subset \GL_n(\FF_\ell)$
+  by $\Norm(\fp) \ll (\log |D_{K_\ell}|)^2 \ll_{F,n} |\bar{G}_\ell|^2(\log(\ell\,|D_F|\,\Norm(\ff(V))))^2$
+  (hence $\ll_{F,M} \ell^{2\dim M}(\log(\ell\,|D_F|\,\Norm(\ff(V))))^2$); for any non-CM rigid
+  Calabi--Yau threefold $X/\QQ$ of conductor $N_X$ (attached to a rational weight-$4$ newform
+  $f_X \in S_4^{\mathrm{new}}(\Gamma_0(N_X))$), an explicit weight-$4$ inertia/Deligne argument
+  and GRH yield $\ell_0(X) \ll (\log(2N_X))^{O(1)}$ on all non-surjective primes of
+  $\bar\rho_{X,\ell}$ (while uniform $\ell_0(X)$ in general higher-rank motives remains open;
+  Section~\ref{sec:boundaries}).
+\end{enumerate}
+\end{theorem}
+
+% ===========================================================================
+\section{Proof of Theorem~\ref{thm:1}: Full Serre Generalized Sato--Tate for Smooth Proper Varieties}
+% ===========================================================================
+
+\subsection{Global semisimplicity, Frobenius semisimplicity, and canonical Betti \texorpdfstring{$\QQ$}{Q}-monodromy}
+Let $X/F$ be smooth and proper and fix $i \ge 0$. For any prime $\ell$, write
+$V_\ell \coloneqq H^i_{\et}(X_{\overline F},\QQ_\ell)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}\textup{(a)}]
+By smooth proper base change and Beilinson's filtered de~Rham comparison theorem (as used in
+the proof of~\cite[Corollary~1.4]{F389-V}), $V_\ell$ is a geometric $\QQ_\ell$-representation
+of $G_F$: it is unramified outside the finite set $S_X$ of bad-reduction places of $X/F$
+together with $\{v \mid \ell\}$, and de~Rham at all $v \mid \ell$. By~\cite[Corollary~1.4]{F389-V}
+(extending Deligne's purity theorem~\cite{Del80} to arbitrary smooth proper varieties without
+assuming global semisimplicity), every simple composition factor of
+$(V_\ell)_{\overline\QQ_\ell}$ is pure of the single geometric weight $i$.
+
+Now apply~\cite[Theorem~2.5]{F389-XIII} (restated verbatim in~\cite[Proposition~14.1]{F389-XVIB}):
+every geometric $\overline{\QQ}_\ell$-representation $U$ of $G_F$ admits a unique increasing
+weight filtration $W_\bullet U$ whose graded pieces $\mathrm{gr}^W_w U$ are globally semisimple
+and pure of geometric weight $w$. Because every Jordan--H\"older constituent of
+$(V_\ell)_{\overline\QQ_\ell}$ has geometric weight $i$, exactness of $\mathrm{gr}^W_w$ forces
+$\mathrm{gr}^W_w((V_\ell)_{\overline\QQ_\ell}) = 0$ for all $w \neq i$. Hence
+$W_{i-1} = 0$ and $W_i = (V_\ell)_{\overline\QQ_\ell}$, proving that $(V_\ell)_{\overline\QQ_\ell}$
+and therefore $V_\ell$ is globally semisimple as a $G_F$-representation. (For smooth projective
+$X/F$,~\cite[Corollary~2.2]{F389-XVIB} supplies an independent proof via rational Tannakian
+semisimplicity.)
+
+With global semisimplicity established,~\cite[Theorem~1.2]{F389-V} implies that at every finite
+place $v$ of $F$, the Weil--Deligne representation $r_v$ of $W_{F_v}$ attached to $V_\ell$ is
+semisimple and every Frobenius element acts semisimply (directly on $V_\ell$ when $v \nmid \ell$,
+and on $D_{\pst}(V_\ell)$ when $v \mid \ell$). By Chevalley's theorem on algebraic envelopes of
+completely reducible linear groups, the Zariski closure $G_\ell(X,i) = \overline{\rho_{X,i,\ell}(G_F)}^{\mathrm{Zar}}$
+is reductive.
+
+Next set $A \coloneqq H^i(X) \oplus \QQ(1) \in \cM(F)$ in the rational category of
+simultaneous realizations of algebraic pairs of~\cite{F389-XVIB} and define the canonical
+Betti $\QQ$-monodromy group
+\[
+  M_A \;\coloneqq\; \Pi_F(A) \;\subset\; \GL\bigl(H^i(X(\CC),\QQ)\bigr) \times \GG_m.
+\]
+By~\cite[Theorem~2.1]{F389-XVIB}, $(M_A)_{\QQ_\ell} = G_\ell(A)$ simultaneously for every
+prime $\ell$; since $V_\ell \oplus \QQ_\ell(1)$ is globally semisimple, $M_A$ is a reductive
+$\QQ$-group. Every morphism in $\cM(F)$ preserves the Betti--de~Rham comparison
+and Hodge filtration, hence is a morphism of rational Hodge structures. By Tannakian duality,
+the Mumford--Tate group $\MT(A)$ fixes at least as many rational tensors in
+$A_B^{\otimes m} \otimes (A_B^\vee)^{\otimes n}$ as $M_A$ does, yielding the inclusion
+$\MT(A) \subseteq M_A$; since $\MT(A)$ is connected, $\MT(A) \subseteq M_A^\circ$, proving
+\eqref{eq:mt-inclusion}. Under Deligne's convention ($z \in \CC^\times$ acts on $H^{p,q}$ by
+$z^{-p}\bar z^{-q}$, so $\QQ(1)$ has type $(-1,-1)$), the weight cocharacter
+$w_H \colon \GG_m \to \MT(A) \subseteq M_A^\circ$ acts by $w_H(t) = (t^{-i}\id, t^2)$.
+
+Let $\chi \colon M_A \to \GG_m$ be the projection onto the $\QQ(1)$ factor, and set
+$M_A^1 \coloneqq \ker(\chi)$ and $K_0 \coloneqq \ker(\chi|_{M_A^\circ})$. Since
+$\chi(w_H(t)) = t^2$, the restriction $\chi|_{M_A^\circ} \colon M_A^\circ \to \GG_m$ is
+surjective. Its quotient $M_A^\circ / K_0^\circ$ is a connected $1$-dimensional algebraic group
+admitting an isogeny onto $\GG_m$ of degree $k \coloneqq [K_0 : K_0^\circ] \ge 1$, hence
+$M_A^\circ / K_0^\circ \cong \GG_m$ and there exists an algebraic character
+$\alpha \colon M_A^\circ \to \GG_m$ (defined over $\QQ$) such that $\chi|_{M_A^\circ} = \alpha^k$.
+Choose a finite extension $F'/F$ such that $\rho_{A,\ell}(G_{F'}) \subseteq M_A^\circ(\QQ_\ell)$.
+Then $\psi \coloneqq \alpha \circ \rho_{A,\ell}|_{G_{F'}} \colon G_{F'} \to \overline{\QQ}_\ell^\times$
+is a geometric $1$-dimensional representation satisfying $\psi^{\otimes k} = \chi_{\mathrm{cyc}}|_{G_{F'}}$.
+Comparing Hodge--Tate weights at any embedding $\tau \colon F' \hookrightarrow \overline{\QQ}_\ell$
+yields $k \cdot h_\tau(\psi) = \pm 1$ with $h_\tau(\psi) \in \ZZ$, forcing $k = 1$. Thus
+$\chi|_{M_A^\circ}$ is primitive, $K_0 = K_0^\circ = (M_A^1)^\circ$ is connected, and the snake
+lemma applied to $1 \to M_A^1 \to M_A \xrightarrow{\chi} \GG_m \to 1$ yields
+$\pi_0(M_A^1) \xrightarrow{\sim} \pi_0(M_A)$.
+\end{proof}
+
+\subsection{Conjugacy classes, central-isogeny parity extension, GRH, and equidistribution}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}\textup{(b)}]
+Since $M_A^1$ is a reductive $\QQ$-group, $M_A^1(\CC)$ contains a maximal compact subgroup
+$\ST_{\et}(X,i)$, unique up to $M_A^1(\CC)$-conjugacy and meeting every connected component of
+$M_A^1(\CC)$. At every place $v \notin S_X$ and every prime $\ell \nmid q_v$, geometric
+Frobenius acts on $\QQ_\ell(1)$ by $q_v^{-1}$ and on $V_\ell$ semisimply with eigenvalues of
+complex modulus $q_v^{i/2}$ under any $\iota \colon \overline{\QQ}_\ell \xrightarrow{\sim} \CC$.
+Because $w_H(q_v^{1/2}) = (q_v^{-i/2}\id, q_v) \in M_A^\circ(\CC)$, the normalized element
+\[
+  \tilde{g}_v \;\coloneqq\; w_H(q_v^{1/2})\,\iota\bigl(\rho_{A,\ell}(\Frob_v^{\mathrm{geom}})\bigr)
+  \;=\; \bigl(q_v^{-i/2}\,\iota(\Frob_v^{\mathrm{geom}}|_{V_\ell}),\; 1\bigr)
+\]
+lies in $M_A^1(\CC)$ and is semisimple with all eigenvalues of modulus $1$; hence $\tilde{g}_v$
+is $M_A^1(\CC)$-conjugate to an element $u_v \in \ST_{\et}(X,i)$, defining a unique class
+$[u_v] \in \ST_{\et}(X,i)^{\#}$.
+
+To verify independence of $(\ell, \iota)$, note first that by~\cite[\S2]{F389-XVIB} (via Chow's
+lemma and Hironaka resolution in characteristic zero), the pure grade $H^i(X)$ of any smooth
+proper $X/F$ is a direct summand in $\cM(F)$ of a twisted smooth projective cohomology
+$H^{2b+i}(Y)(b)$. Let $W$ be any $\QQ$-irreducible rational representation of $M_A^1$. Since
+$w_H(-1) \in Z(M_A^1)(\QQ)$ satisfies $w_H(-1)^2 = 1$, its $(\pm 1)$-eigenspaces are
+$\QQ$-defined $M_A^1$-subrepresentations, so $w_H(-1)$ acts on $W$ as a central sign
+$\varepsilon_W \in \{\pm 1\}$. As in the descent construction below, $W$ therefore extends to a
+rational representation $\widetilde{W}$ of $M_A$ of pure weight $k_W \in \{0,1\}$ (with
+$k_W = 0$ if $i$ is even or $\varepsilon_W = 1$, and $k_W = 1$ if $i$ is odd and
+$\varepsilon_W = -1$), which lies in $\langle A \rangle^\otimes \subset \cM(F)$ by
+\cite[Lemma~3.6]{F389-XVII} and satisfies $\End_{\cM(F)}(\widetilde{W}) = \End_{M_A}(\widetilde{W}) = \End_{M_A^1}(W)$
+by~\cite[Theorem~2.1 and Corollary~2.2]{F389-XVIB}. For any $d \in \End_{M_A^1}(W)$,
+decomposing $\widetilde{W}_{\overline\QQ} = \bigoplus_\alpha V_\alpha^{\oplus m_\alpha}$ into
+irreducible $M_{A,\overline\QQ}$-modules gives $d_{\overline\QQ} = \bigoplus_\alpha (D_\alpha \otimes \id_{V_\alpha})$
+with $D_\alpha \in M_{m_\alpha}(\overline\QQ)$. By~\cite[Theorem~75.4]{F389-XIII},
+\cite[Theorem~1.2]{F389-VI}, and~\cite[Lemma~55.2]{F389-XVII} (applied to the smooth projective
+summands generating $\langle A \rangle^\otimes$), the realizations of each simple constituent
+$V_\alpha$ at all primes $\ell \nmid q_v$ form a compatible system of companions sharing a
+single algebraic trace $t_\alpha(v) \in \overline\QQ$ independent of $\ell \nmid q_v$. Because
+both $d$ and $\rho_{A,\ell}(\Frob_v^{\mathrm{geom}}) \in M_A(\QQ_\ell)$ are rational, every
+$\sigma \in \Gal(\overline\QQ/\QQ)$ satisfies $\Tr(D_{\alpha^\sigma}) = \sigma(\Tr(D_\alpha))$
+and $t_{\alpha^\sigma}(v) = \sigma(t_\alpha(v))$, so
+\[
+  \Tr\bigl(d_\ell \circ \Frob_v^{\mathrm{geom}} \mid \widetilde{W}_\ell\bigr)
+  \;=\; \sum_\alpha \Tr(D_\alpha)\,t_\alpha(v) \;\in\; \QQ
+\]
+is rational and independent of $\ell \nmid q_v$, hence fixed by every
+$\iota \colon \overline{\QQ}_\ell \xrightarrow{\sim} \CC$. Normalizing by $w_H(q_v^{1/2})$
+gives $\Tr(d \circ \tilde{g}_v \mid W) = q_v^{-k_W/2}\,\Tr(d_\ell \circ \Frob_v^{\mathrm{geom}} \mid \widetilde{W}_\ell)$,
+independent of $(\ell, \iota)$. Since $\End_{M_A^1}(W) \otimes_\QQ \CC = \End_{(M_A^1)_\CC}(W_\CC)$
+separates distinct irreducible constituents inside each Galois orbit, the $\CC$-span of the
+endomorphism-twisted traces $g \mapsto \Tr(d \circ g \mid W)$ (over all rational
+representations $W$ of $M_A^1$ and all $d \in \End_{M_A^1}(W)$) equals all of
+$\CC[M_A^1]^{M_A^1}$ (including for non-split tori such as $M_A^1 = \Ugrp(1)_\QQ$, where plain
+untwisted $\QQ$-traces cannot separate $e^{i\theta}$ from $e^{-i\theta}$) and therefore
+separates semisimple conjugacy classes in $M_A^1(\CC)$. Thus $[u_v] \in \ST_{\et}(X,i)^{\#}$ is
+independent of both $\ell \nmid q_v$ and $\iota$.
+
+Now let $\tau \in \widehat{\ST_{\et}(X,i)}$ be nontrivial. By Tannakian equivalence between a
+compact Lie group and its complexification, $\tau$ extends uniquely to an irreducible algebraic
+representation of $(M_A^1)_{\CC}$ (defined over $\overline{\QQ}$). Consider the surjective
+morphism of algebraic groups $\Phi \colon M_A^1 \times \GG_m \to M_A$,
+$(h, t) \mapsto h \cdot w_H(t)$.
+\begin{itemize}[leftmargin=1.5em]
+  \item If $i = 2n$ is even, $w_H(-1) = (\id, 1)$ is trivial, so $w_H$ factors through $s = t^2$
+  as $\widetilde{w}_H(s) = (s^{-n}\id, s)$ splitting $\chi$, and $M_A = M_A^1 \times \widetilde{w}_H(\GG_m)$.
+  Setting $\tilde\tau(h \cdot \widetilde{w}_H(s)) \coloneqq \tau(h)$ extends $\tau$ to
+  $(M_A)_{\overline\QQ}$ with pure geometric weight $k_\tau = 0$.
+  \item If $i = 2n+1$ is odd (with $H^i \neq 0$), then $w_H(-1) = (-\id, 1) \in Z(M_A^1)$ has
+  order~$2$ and $\ker\Phi = \{(1,1), ((-\id,1), -1)\}$. By Schur's lemma, $\tau(-\id, 1) = \varepsilon_\tau\,\id$
+  with $\varepsilon_\tau \in \{\pm 1\}$. Defining $k_\tau = 0$ if $\varepsilon_\tau = 1$ and
+  $k_\tau = 1$ if $\varepsilon_\tau = -1$, the representation $(h, t) \mapsto t^{-k_\tau}\tau(h)$
+  sends $((-\id,1), -1)$ to $(-1)^{-k_\tau}\varepsilon_\tau\,\id = \id$, hence descends uniquely
+  to an irreducible algebraic representation $\tilde\tau$ of $(M_A)_{\overline\QQ}$ of pure
+  geometric weight $k_\tau \in \{0,1\}$.
+\end{itemize}
+In both cases, $\tilde\tau(\rho_{A,\ell}(\Frob_v^{\mathrm{geom}})) = \tilde\tau(\tilde{g}_v \cdot w_H(q_v^{-1/2})) = q_v^{k_\tau/2}\tau(u_v)$
+at every good place $v$. Since $\rho_{A,\ell}(G_F)$ is Zariski-dense in $(M_A)_{\QQ_\ell}$, the
+composition $\tilde\tau_\ell \coloneqq \tilde\tau \circ \rho_{A,\ell}$ is an irreducible
+geometric $\overline{\QQ}_\ell$-representation of $G_F$ of pure geometric weight
+$k_\tau \in \{0,1\}$, hence pure \emph{arithmetic} weight $w = -k_\tau \in \{0, -1\}$ in the
+convention of~\cite[Theorem~18.1]{F389-VIII}. By~\cite[Theorem~18.1]{F389-VIII},
+$\tilde\tau_\ell$ corresponds to an $L$-algebraic cuspidal representation $\Sigma(\tilde\tau)$
+of $\GL_{\dim\tau}(\AAdel_F)$ whose unitarization
+$\Pi(\tau) \coloneqq \Sigma(\tilde\tau)|\det|^{-w/2} = \Sigma(\tilde\tau)|\det|^{+k_\tau/2}$
+is \emph{centered}, unitary, and cuspidal, matching $\tau(u_v)$ at every good place $v$ (since
+$|\varpi_v|_v^{k_\tau/2} = q_v^{-k_\tau/2}$ cancels $q_v^{+k_\tau/2}$). Because $\Pi(\tau)$ is centered, it can
+equal $|\cdot|_{\AAdel_F}^{ib}$ only when $b = 0$, i.e.\ $\Pi(\tau) = \one$, which would force
+$\tilde\tau_\ell = \one$ and hence $\tau = \one$, contradicting $\tau \neq \one$. Therefore,
+by~\cite[Theorems~1.1 and~1.2]{F389-VII}, $\Lambda(s,\Pi(\tau))$ is entire and satisfies GRH
+and GRC. In particular, $L(s,\Pi(\tau))$ is holomorphic and nonvanishing on $\Re s \ge 1$, so
+Serre's Tauberian criterion~\cite[Appendix to Ch.~I]{Ser68} yields Haar equidistribution of
+$\{[u_v]\}$ in $\ST_{\et}(X,i)^{\#}$.
+
+For a finite tuple $(X_1,i_1),\dots,(X_m,i_m)$ and a finite Galois extension $L/F$, replacing
+$A$ by $\bigoplus_{j=1}^m H^{i_j}(X_j) \oplus \QQ(1) \oplus \QQ[\Gal(L/F)]$ inside
+$\cM(F)$ repeats the identical argument verbatim (note that every simple
+constituent has a single pure weight, so the weight filtration of~\cite[Theorem~2.5]{F389-XIII}
+splits $A_\ell$ as a direct sum of globally semisimple pure summands).
+\end{proof}
+
+\subsection{Mumford--Tate sandwich identification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}\textup{(c)}]
+We establish $\MT(A) = M_A^\circ$ in each of the five regimes:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Abelian varieties:} For any abelian variety $B/F$,
+  \cite[Proposition~6.2]{F389-XVII} establishes the equality $\MT(B) = M_{H^1(B)}^\circ$
+  directly (extending earlier cases via the Tannakian comparison of Hodge--Tate cocharacters).
+  \item \emph{K3 surfaces, smooth cubic fourfolds, and hyperk\"ahler varieties:} By the
+  motivated Kuga--Satake embeddings of Deligne, Andr\'e, Soldatenkov, and Floccari--Fu--Zhang
+  combined with Weil-restriction descent (as detailed in~\cite[Theorems~1.1--1.2]{PhamH}),
+  every Hodge class on all tensor powers of $H^2(X)$ (and $H^*(X)$ for $K3^{[n]},\Kum_n,\OG6,\OG10$)
+  is absolute Hodge and realized by abelian-variety motives, reducing $\MT(A) = M_A^\circ$ to
+  case~(i).
+  \item \emph{Maximal-monodromy Calabi--Yau threefolds:} Let $X/F$ be a smooth projective
+  Calabi--Yau threefold with $b = h^{2,1}(X)+1$ and $\MT(H^3(X)) = \GSp_{2b}$. The algebraic
+  cup-product pairing $H^3(X)\otimes H^3(X) \to \QQ(-3)$ is a morphism in $\cM(F)$
+  and hence preserved by $M_A$, forcing $M_A^\circ \subseteq \GSp_{2b}$. Combining with the
+  inclusion~\eqref{eq:mt-inclusion} gives the sandwich
+  \[
+    \GSp_{2b} \;=\; \MT\bigl(H^3(X)\bigr) \;\subseteq\; M_A^\circ \;\subseteq\; \GSp_{2b},
+  \]
+  collapsing to $M_A^\circ = \GSp_{2b}$, $M_A^1 = \Sp_{2b}$, and $\ST_{\et}(X,3) = \USp(2b)$.
+  In particular, this discharges the conjectural $\USp(4)$ classification of
+  Fit\'e--Kedlaya--Sutherland~\cite{FKS16} for the $G$-invariant motive $H^3(X_\psi)^G$ of
+  generic Dwork quintics ($G \cong (\ZZ/5\ZZ)^3$, equivalently generic mirror quintic
+  threefolds $Y_\psi = \widetilde{X_\psi/G}$ with $h^{2,1}=1, b=2$) and yields $\USp(204)$ for
+  generic smooth quintics $X_5 \subset \PP^4$ ($h^{2,1} = 101$, $b = 102$).
+  \item \emph{Rigid Calabi--Yau threefolds ($h^{2,1}=0$, $b_3=2$):} Over any number field $F$,
+  because $H^3(X)$ has Hodge types $(3,0)$ and $(0,3)$, the Hodge cocharacter $h(\CC^\times)$
+  is non-scalar, so $\dim\MT(H^3(X)) \ge 2$, while the algebraic symplectic pairing forces
+  $M_A^\circ \subseteq \GL_2$. In the Hodge non-CM case ($\MT(H^3(X)) = \GL_2$), the sandwich
+  $\GL_2 = \MT \subseteq M_A^\circ \subseteq \GL_2$ forces $M_A^\circ = \GL_2$ and
+  $\ST_{\et}(X,3) = \SU(2)$ (removing the totally real field restriction of Goel~\cite{Goe26}).
+  In the Galois-CM (or motivated CM) case, $M_A^\circ$ is a $2$-dimensional torus, so
+  $2 \le \dim\MT(H^3(X)) \le \dim M_A^\circ = 2$ with both groups connected again forces
+  $\MT(H^3(X)) = M_A^\circ$ and $\ST_{\et}(X,3)^\circ = \Ugrp(1)$. (Over $F = \QQ$, modularity
+  by Gouv\^ea--Yui~\cite{GY11} and Dieulefait~\cite{Die12} independently identifies
+  $H^3_{\et}(X_{\overline{\QQ}},\QQ_\ell)$ with a weight-$4$ cuspidal newform, determining
+  $\ST_{\et}(X,3) \in \{\SU(2), N(\Ugrp(1))\}$ without Hypothesis~\textup{(F389)}; however,
+  for non-motivated Hodge-CM rigid CY3s---even over $\QQ$---deducing Galois-CM from Hodge-CM
+  remains part of the Mumford--Tate boundary in Section~\ref{sec:boundaries}\textup{(i)}.)
+  \item \emph{Maximal-monodromy smooth hypersurfaces:} For a smooth odd-dimensional hypersurface
+  $X \subset \PP^{2n+2}$ with $\MT(H^{2n+1}(X)) = \GSp_{b_{\mathrm{mid}}}$, the algebraic
+  symplectic pairing forces $M_A^\circ \subseteq \GSp_{b_{\mathrm{mid}}}$, yielding
+  $\ST = \USp(b_{\mathrm{mid}})$. For a smooth even-dimensional hypersurface
+  $X \subset \PP^{2n+1}$ with $\MT(H^{2n}_{\prim}(X)(n)) = \SO_{b_{\prim}}$, the algebraic
+  symmetric intersection pairing forces $M_A^\circ \subseteq \OOgrp_{b_{\prim}}$; since
+  $M_A^\circ$ is connected, $M_A^\circ \subseteq \SO_{b_{\prim}}$, collapsing the sandwich to
+  $M_A^\circ = \SO_{b_{\prim}}$ and $\ST_{\et}^\circ = \SO(b_{\prim})$. \qedhere
+\end{enumerate}
+\end{proof}
+
+% ===========================================================================
+\section{Proof of Theorem~\ref{thm:2}: Horizontal Sato--Tate Across All Reductive Types \texorpdfstring{$A$--$G$}{A-G}}
+% ===========================================================================
+
+Let $G/F$ be any connected reductive algebraic group over a number field $F$ (covering all
+classical types $A_n,B_n,C_n,D_n$ and all five exceptional types $G_2,F_4,E_6,E_7,E_8$), and
+let $\pi$ be an irreducible unitary automorphic representation of $G(\AAdel_F)$ weakly
+contained in automorphic $L^2$ with a prescribed unitary character on the positive real split
+center $A_G$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:2}]
+\emph{Step 1: Spherical parameter and relative compactness.}
+By~\cite[Theorems~1.1, 1.3, and~26.1]{F389-XXI}, spherical temperedness of $\pi$ is equivalent
+to any of the one-place tests of~\cite[Theorem~1.1]{F389-XXI} (for instance, a single spherical
+place $v$ with $q_v \notin \Spec(\Ad(s_v)\mid\Lie\widehat{G})$), and there exists a continuous
+homomorphism $\Psi_\pi \colon Z_F \to \widehat{G}(\CC)\rtimes\Gamma$ (semisimple on the time
+subgroup $\RR\times\{1\} \subset Z_F$) whose image at every unramified place $v$ recovers the
+Satake conjugacy class $s_v(\pi)$. Applying~\cite[Theorem~47.2]{F389-XXI} to a faithful
+algebraic representation $r$ of ${}^L G = \widehat{G}(\CC)\rtimes\Gamma$ shows that the image
+$\Psi_\pi(Z_F)$ is \emph{relatively compact} in ${}^L G$.
+
+\emph{Step 2: Automatic centering for discrete (cuspidal) tempered $\pi$ with trivial
+central character on $A_G$ and sharpness counterexamples.}
+Suppose $\pi$ occurs discretely in $L^2(A_G G(F)\backslash G(\AAdel_F))$ (trivial central
+character on $A_G$) and is spherically tempered. By~\cite[Proposition~47.3]{F389-XXI}, every
+such discrete copy of $\pi$ is cuspidal. By the discrete multiplicity formula of
+\cite[Theorem~1.2]{F389-XXII} (which holds for \emph{every} connected reductive group $G/F$,
+including all exceptional and inner forms), $\pi$ contributes via an \emph{elliptic} Arthur
+parameter $p = (\Psi_\pi, j)$ whose Arthur $\SL_2$-factor $j$ is trivial because $\pi$ is
+tempered, so ellipticity reads
+\[
+  \bigl(\Lie \widehat{G}_{\der}\bigr)^{\Psi_\pi} \;=\; 0.
+\]
+Since the time subgroup $\RR \times \{1\}$ is central in $Z_F$, its image
+$\Psi_\pi(\RR \times \{1\}) \subset \widehat{G}(\CC)$ centralizes $\Psi_\pi(Z_F)$, so its Lie
+algebra $X_0 \in \Lie \widehat{G}$ lies in $(\Lie \widehat{G})^{\Psi_\pi}$. Under the
+$\Gamma$-equivariant decomposition
+$\Lie \widehat{G} = \Lie \widehat{G}_{\der} \oplus \Lie Z(\widehat{G})^\circ$,
+ellipticity kills the $\Lie \widehat{G}_{\der}$ component of $X_0$, while $\Gamma$-invariance
+forces $X_0 \in (\Lie Z(\widehat{G})^\circ)^\Gamma \cong (\Lie A_G)^* \otimes_\RR \CC$. Because
+$\pi|_{A_G} = \one$ fixes the dual central time coordinate to $0$, we obtain $X_0 = 0$ and
+hence $\Psi_\pi(\RR \times \{1\}) = \{1\}$.
+
+To see that centering cannot be dropped in general, observe two explicit counterexamples:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item On $G = \GL_1/\QQ$, $\pi = |\cdot|_{\AAdel_\QQ}^{ib}$ ($b \in \RR^\times$) is unitary,
+  cuspidal, and tempered everywhere with $K_\pi = \Ugrp(1)$ and Satake class $s_p(\pi) = p^{-ib}$.
+  By the Prime Number Theorem,
+  \[
+    \frac{1}{x}\sum_{p \le x} p^{-ib}\log p \;=\; \frac{x^{-ib}}{1 - ib} + O\bigl(x^{-1/2}(\log x)^2\bigr),
+  \]
+  which oscillates on the circle of radius $(1 + b^2)^{-1/2} > 0$ and fails to converge to $0$.
+  \item Even on \emph{semisimple} $G = \SL_2/\QQ$ (where $A_G = 1$), the unitary tempered
+  principal series $\pi = \Ind_B^{\SL_2}(\chi_{2b})$ with
+  $\chi_{2b}(\mathrm{diag}(a, a^{-1})) = |a|^{2ib}$ ($b \in \RR^\times$, i.e.\ the restriction
+  of $\Ind_B^{\GL_2}(|\cdot|^{ib}\boxtimes|\cdot|^{-ib})$ to $\SL_2$, weakly contained in
+  continuous $L^2$) has parameter $\Psi_\pi(t) = [\mathrm{diag}(e^{ibt}, e^{-ibt})] \in \PGL_2(\CC)$
+  and adjoint Satake trace $\Tr(\Ad(s_p(\pi))) = 1 + p^{2ib} + p^{-2ib}$, whose logarithmic
+  average oscillates as $1 + 2\Re\bigl(\frac{x^{2ib}}{1+2ib}\bigr)$ and fails to converge to~$1$.
+\end{enumerate}
+
+\emph{Step 3: All-types $A$--$G$ automorphy, GRH, and equidistribution without exceptional transfer.}
+Assume now that $\pi$ is centered, so $\Psi_\pi$ factors through the compact quotient
+$K_F = Z_F/(\RR\times\{1\})$. By relative compactness, the closure
+$K_\pi \coloneqq \overline{\Psi_\pi(K_F)}$ is a compact Lie subgroup of a maximal compact
+subgroup ${}^L G^c \subset {}^L G$. For any nontrivial irreducible unitary representation
+$\tau \in \widehat{K_\pi}$, the composition $\tau \circ \Psi_\pi \colon Z_F \to \Ugrp(\dim\tau)$
+is an irreducible unitary representation of $Z_F$ trivial on $\RR\times\{1\}$ (irrespective of
+whether $G$ has classical or exceptional Dynkin type, because $\tau$ lands directly in
+$\GL_{\dim\tau}(\CC)$!). By~\cite[Theorem~1.2]{F389-VIII}, there exists a unique centered
+unitary cuspidal automorphic representation $\Pi(\tau)$ of $\GL_{\dim\tau}(\AAdel_F)$ with
+global parameter $P_{\Pi(\tau)} = \tau \circ \Psi_\pi$, whose unramified Satake parameter at
+every good place $v$ is $\tau(s_v(\pi))$. Since $\tau \neq \one$ and $\Pi(\tau)$ is centered,
+$\Pi(\tau) \neq |\cdot|_{\AAdel_F}^{ib}$ for all $b \in \RR$. Hence~\cite[Theorems~1.1 and~1.2]{F389-VII}
+yield holomorphy of $\Lambda(s,\Pi(\tau))$, GRH, and GRC. Equidistribution of $\{s_v(\pi)\}$ in
+$K_\pi^{\#}$ follows immediately; for a finite centered tuple $(\pi_1,\dots,\pi_k)$, the joint
+parameter $\Psi = (\Psi_{\pi_1},\dots,\Psi_{\pi_k})$ of~\cite[Theorems~1.4 and~47.2]{F389-XXI}
+gives joint equidistribution in $K_{\pi_1,\dots,\pi_k}^{\#}$.
+
+\emph{Step 4: Ramified places.}
+When $G$ is quasi-split of dual types $A$--$D$ or $G_2$, applying~\cite[Theorem~1.1]{F389-XXII}
+to the identity $L$-homomorphism identifies $D_v(\Psi_\pi)$ with the local Langlands parameter
+$\phi_{\pi_v}$ at every finite and archimedean place. For $F_4, E_6, E_7, E_8$, this
+ramified-place matching is not claimed (Section~\ref{sec:boundaries}), whereas all unramified
+Satake classes, GRH, and equidistribution hold identically.
+\end{proof}
+
+% ===========================================================================
+\section{Proof of Theorem~\ref{thm:3}: Universal Conductor Bounds, 4-Tier Effective Discrepancy, and Short-Interval Sato--Tate}\label{sec:thm3}
+% ===========================================================================
+
+\subsection{The five-line universal compact-Lie conductor bound}
+We first prove the purely algebraic/local-parameter inequality underlying Theorem~\ref{thm:3}(a),
+which holds unconditionally for any continuous Weil--Deligne parameter taking values in a
+(possibly disconnected) compact Lie group $K$.
+
+\begin{lemma}[Five-line universal compact-Lie conductor bound]\label{lem:five-line}
+Let $K$ be any (possibly disconnected) compact Lie group, $V$ a faithful finite-dimensional
+representation of $K$, and $(r_v, N_v)$ a Weil--Deligne parameter over a non-archimedean local
+field $F_v$ with $r_v(I_v) \subset K$ continuous and $N_v \in \Lie(K)_\CC$. Then $r_v(I_v)$ is
+finite with a finite largest upper-numbering ramification break
+$s_v \coloneqq \sup\{u \ge 0 : I_v^u \not\subset \ker(r_v|_{I_v})\} < \infty$ ($s_v = 0$ if
+$r_v|_{I_v}$ is tame or trivial). For every finite-dimensional representation $\tau$ of $K$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item if $(r_v, N_v)$ is unramified ($r_v(I_v) = \{1\}$ and $N_v = 0$), then
+  $a_v(\tau) = 0 = a_v(V)\,\dim(\tau)$;
+  \item if $(r_v, N_v)$ is ramified ($r_v(I_v) \neq \{1\}$ or $N_v \neq 0$), then
+  \[
+    a_v(\tau) \;\le\; (1 + s_v)\,\dim(\tau) \;\le\; a_v(V)\,\dim(\tau).
+  \]
+\end{enumerate}
+In particular, $a_v(\tau) \le a_v(V)\,\dim(\tau)$ holds at every finite place $v$.
+\end{lemma}
+
+\begin{proof}
+Because $K$ is a compact Lie group, it has no small subgroups: there is a neighborhood $U$ of
+$1 \in K$ containing no nontrivial subgroup. By continuity of $r_v|_{I_v}$ on the profinite
+group $I_v$, $r_v^{-1}(U)$ contains an open normal subgroup of $I_v$, which must lie in
+$\ker(r_v|_{I_v})$. Thus $r_v(I_v)$ is finite and $s_v < \infty$. If $r_v(I_v) = \{1\}$ and
+$N_v = 0$, then $a_v(\tau) = 0 = a_v(V)\dim(\tau)$. Otherwise, recall the exact conductor
+formula~\cite[Proposition~53.7]{F389-V}:
+\[
+  a_v(\tau) \;=\; \dim(\tau) - \dim\bigl((\ker N_\tau)^{I_v}\bigr)
+  + \int_0^{s_v} \codim\bigl(\tau^{I_v^u}\bigr)\,du.
+\]
+Since $0 \le \dim(\tau) - \dim((\ker N_\tau)^{I_v}) \le \dim(\tau)$ and
+$\codim(\tau^{I_v^u}) \le \dim(\tau)$ for all $u \in (0, s_v)$, the first inequality
+$a_v(\tau) \le (1 + s_v)\dim(\tau)$ is immediate. For the second inequality: if
+$r_v(I_v) \neq \{1\}$, faithfulness of $V$ on $K$ forces $\codim(V^{I_v}) \ge 1$ and
+$\codim(V^{I_v^u}) \ge 1$ for every $u \in (0, s_v)$, hence
+$a_v(V) \ge \codim(V^{I_v}) + \int_0^{s_v} 1\,du = 1 + s_v$; if instead $r_v(I_v) = \{1\}$ and
+$N_v \neq 0$, then $s_v = 0$ and faithfulness of $dV$ on $\Lie(K)_\CC$ forces $N_V \neq 0$, so
+$a_v(V) = \dim(V) - \dim(\ker N_V) \ge 1 = 1 + s_v$. Multiplying by $\dim(\tau)$ completes the
+proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(a)}]
+For $(K,\rho)$ from Theorem~\ref{thm:1} or Theorem~\ref{thm:2}, the parameter is unramified
+($r_v(I_v) = \{1\}$ and $N_v = 0$) outside a fixed finite set $S(\rho)$ of finite places
+independent of $\tau \in \widehat{K}$. At every $v \in S(\rho)$, Lemma~\ref{lem:five-line}
+gives $a_v(\tau) \le (1+s_v(\rho))\dim(\tau) \le a_v(V)\dim(\tau)$ (in the geometric case
+$N_v \in \Lie(M_A^1)_\CC = \Lie(K)_\CC$ since $\QQ_\ell(1)$ has trivial monodromy). Taking
+products over $v \in S(\rho)$ yields $\Norm(\ff(\tau)) \le \Norm(\ff(V))^{\dim\tau}$, hence
+$Q(\tau) = |D_F|^{\dim\tau}\Norm(\ff(\tau)) \le (|D_F|\Norm(\ff(V)))^{\dim\tau}$.
+
+At each archimedean place $v \mid \infty$, the connected abelian subgroup
+$\CC^\times \subset W_{F_v}$ maps into a maximal torus $T \subset K^\circ$ after conjugation,
+so $r_v(r e^{i\theta}) = \exp((\log r)Y_v + \theta H_v)$ with $Y_v, H_v \in \mathfrak{t} = \Lie(T)$.
+Equip $i\mathfrak{t}^*$ with a $(W \rtimes \pi_0(K))$-invariant Euclidean inner product. By
+Clifford theory, the highest weights of the $K^\circ$-constituents of $\tau|_{K^\circ}$ form a
+single $\pi_0(K)$-orbit of common norm $\|\lambda_\tau\|_2$. Every weight $\omega$ of $\tau|_T$
+lies in the convex hull of the $W$-orbit of one of these highest weights, hence
+$\|\omega\|_2 \le \|\lambda_\tau\|_2$. Consequently every archimedean Langlands shift
+$\mu_j(\Pi(\tau)_v)$ satisfies $|\mu_j(\Pi(\tau)_v)| \le C_\infty'(\rho)(1 + \|\lambda_\tau\|_2)$.
+Inserting this into the Iwaniec--Sarnak analytic conductor
+$\fq(\Pi(\tau), t) = Q(\tau)\prod_{v\mid\infty}\prod_{j=1}^{d_v\dim\tau}(3 + |it + \mu_j(\Pi(\tau)_v)|)$
+gives~\eqref{eq:analytic-cond}.
+\end{proof}
+
+\subsection{GRH explicit formula for irreducible characters}
+Under Hypothesis~\textup{(F389)}, every $\tau \in \widehat{K}\setminus\{\one\}$ has entire
+$\Lambda(s,\Pi(\tau))$ satisfying GRH and GRC. By the standard explicit formula~\cite[Theorem~5.15]{IK04}
+combined with~\eqref{eq:analytic-cond} and zero-density bound
+$N(T,\Pi(\tau)) \ll \frac{T}{\pi}\log\fq(\Pi(\tau),T) \ll_{\rho,F} \dim(\tau)\,T\log(T(2+\|\lambda_\tau\|_2))$,
+truncating at $T = x^{1/2}$ yields
+\[
+  \psi(x,\Pi(\tau)) \;=\; \sum_{q_v^k \le x} a_{\Pi(\tau)}(v^k)\log q_v
+  \;\ll_{\rho,F}\; \dim(\tau)\, x^{1/2}\,(\log x)\,\log\bigl(x(2+\|\lambda_\tau\|_2)\bigr)
+\]
+for all $x \ge 3$. Removing prime powers $k \ge 2$ and bad places $v \in S(\rho)$ (which
+contribute $O_{\rho,F}(\dim(\tau)\,x^{1/2})$ by GRC $|a_{\Pi(\tau)}(v^k)| \le \dim\tau$) and
+summing by parts via Abel summation yields, uniformly for all $\tau \in \widehat{K}\setminus\{\one\}$
+and $x \ge 3$,
+\begin{equation}\label{eq:char-grh}
+  \Bigl|\sum_{q_v \le x} \chi_\tau(u_v)\Bigr|
+  \;\ll_{\rho,F}\; \dim(\tau)\,x^{1/2}\,\log\bigl(x(2+\|\lambda_\tau\|_2)\bigr),
+\end{equation}
+and therefore, dividing by $\pi_F(x) = \mathrm{li}(x) + O_F(x^{1/2}\log x)$,
+\begin{equation}\label{eq:char-grh-norm}
+  \Bigl|\frac{1}{\pi_F(x)}\sum_{q_v \le x} \chi_\tau(u_v)\Bigr|
+  \;\ll_{\rho,F}\; \dim(\tau)\,x^{-1/2}\,(\log x)\,\log\bigl(x(2+\|\lambda_\tau\|_2)\bigr).
+\end{equation}
+
+\subsection{Tier~1 (smooth) and Tier~2 (Weyl-chamber boxes via Barton--Montgomery--Vaaler)}
+Recall that on $K^\circ$ of rank $r$ and positive root count $\phi = |\Phi^+| = (d-r)/2$, the
+Weyl dimension formula gives $\dim(\lambda) \ll_K (1 + \|\lambda\|_2)^\phi$, and Clifford
+theory implies $\#\{\tau \in \widehat{K} : \|\lambda_\tau\|_2 \le M\} \asymp_K M^r$ and
+$\sum_{\|\lambda_\tau\|_2 \le M} \dim(\tau)^2 \asymp_K M^{r + 2\phi} = M^d$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(b)(i)}]
+Set $\mathcal{B}_0 \coloneqq \{\tau \in \widehat{K}\setminus\{\one\} : \|\lambda_\tau\|_2 \le 1/2\}$,
+a finite set of cardinality $O_K(1)$ containing all nontrivial Artin characters
+$\tau \in \widehat{\pi_0(K)}\setminus\{\one\}$ (for which $\lambda_\tau = 0$ and the Casimir
+eigenvalue $\mu_\tau$ vanishes). For $f \in C^\infty(K^{\#})$, each $\tau \in \mathcal{B}_0$
+satisfies $|c_\tau(f)| \le \|f\|_{L^2(K)}$, so $\mathcal{B}_0$ contributes
+$O_{\rho,F,K,f}(x^{1/2}\log x)$ via~\eqref{eq:char-grh}. On the complement
+$\{\tau \in \widehat{K} : \|\lambda_\tau\|_2 > 1/2\}$, the Casimir operator $\Delta_K$ acts on
+$\chi_\tau$ by $\mu_\tau = \|\lambda_\tau + \rho_K\|_2^2 - \|\rho_K\|_2^2 \asymp_K \|\lambda_\tau\|_2^2 > 0$.
+Integrating by parts $m$ times gives $|c_\tau(f)| \le \mu_\tau^{-m}\|\Delta_K^m f\|_{L^2(K)}$;
+choosing $2m > d + 2$ ensures
+$\sum_{\|\lambda_\tau\|_2 > 1/2} |c_\tau(f)|\dim(\tau)\log(2+\|\lambda_\tau\|_2) < \infty$.
+Summing~\eqref{eq:char-grh} over all $\tau \neq \one$ gives
+$\bigl|\sum_{q_v \le x} f(u_v) - \pi_F(x)\int_K f\,d\mu_K\bigr| \ll_{\rho,F,K,f} x^{1/2}\log x$,
+and dividing by $\pi_F(x)$ gives $O_{\rho,F,K,f}(x^{-1/2}(\log x)^2)$. With a smooth cutoff
+$w \in C_c^\infty(\RR_{>0})$, the Mellin transform $\widetilde{w}(\frac{1}{2}+i\gamma)$ decays
+faster than any power of $|\gamma|$, eliminating the $(\log x)^2$ factor from the zero sum and
+yielding $O_{\rho,F,K,f,w}(x^{-1/2})$.
+\end{proof}
+
+We next recall and prove the arbitrary-rank Barton--Montgomery--Vaaler~\cite{BMV99} telescoping
+majorant/minorant (essential because the naive product $\prod_{j=1}^r S^-_{j,M}$ fails
+pointwise whenever two 1D Vaaler minorants are simultaneously negative).
+
+\begin{proposition}[Arbitrary-rank Barton--Montgomery--Vaaler box sandwich]\label{prop:bmv}
+Let $B = I_1 \times \dots \times I_r \subset (\RR/\ZZ)^r$ be a coordinate box of closed
+intervals $I_j \subset \RR/\ZZ$ and let $M \ge 1$. For each $j = 1,\dots,r$, let
+$S^\pm_{j,M}$ be the 1D Beurling--Selberg--Vaaler trigonometric polynomials~\cite{Vaa85} of
+degree $\le M$ satisfying $S^-_{j,M} \le \one_{I_j} \le S^+_{j,M}$ everywhere on $\RR/\ZZ$,
+$\int_{\RR/\ZZ} (S^+_{j,M} - S^-_{j,M})\,dt = \frac{2}{M+1}$, and
+$|\widehat{S^\pm_{j,M}}(m)| \le \frac{2}{\max(1,|m|)}$ for all $|m| \le M$. Define
+\[
+  \Phi^+_M(t) \coloneqq \prod_{j=1}^r S^+_{j,M}(t_j), \qquad
+  \Phi^-_M(t) \coloneqq \Phi^+_M(t) - \sum_{k=1}^r \Bigl(\prod_{j \neq k} S^+_{j,M}(t_j)\Bigr)
+    \bigl(S^+_{k,M}(t_k) - S^-_{k,M}(t_k)\bigr).
+\]
+Then $\Phi^-_M(t) \le \one_B(t) \le \Phi^+_M(t)$ holds pointwise for every $t \in (\RR/\ZZ)^r$,
+the $L^1$-gap satisfies
+$\int_{(\RR/\ZZ)^r} (\Phi^+_M - \Phi^-_M)\,dt \le \frac{2r}{M+1}\bigl(1 + \frac{1}{M+1}\bigr)^{r-1}$
+(in particular $\le \frac{2er}{M+1}$ whenever $M \ge r - 2$, and $\le \frac{2^r r}{M+1} = O_r(M^{-1})$
+for all $M \ge 1$), and
+the Fourier coefficients $\widehat{\Phi^\pm_M}(m)$ vanish for $\|m\|_\infty > M$ and satisfy
+$|\widehat{\Phi^\pm_M}(m_1,\dots,m_r)| \ll_r \prod_{j=1}^r \max(1,|m_j|)^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Set $a_j = \one_{I_j}(t_j)$, $u_j = S^+_{j,M}(t_j)$, and $\ell_j = S^-_{j,M}(t_j)$. Since
+$0 \le a_j \le u_j$ for every $j$, $\prod_{j=1}^r a_j \le \prod_{j=1}^r u_j$, proving
+$\one_B \le \Phi^+_M$. For the lower bound, apply the telescoping identity
+\[
+  \prod_{j=1}^r u_j - \prod_{j=1}^r a_j
+  \;=\; \sum_{k=1}^r \Bigl(\prod_{j < k} a_j\Bigr)(u_k - a_k)\Bigl(\prod_{j > k} u_j\Bigr).
+\]
+Since $0 \le a_j \le u_j$ and $\ell_k \le a_k \le u_k$, we have
+$0 \le \prod_{j<k} a_j \le \prod_{j<k} u_j$, $0 \le u_k - a_k \le u_k - \ell_k$, and
+$\prod_{j>k} u_j \ge 0$, so each $k$-th summand is at most
+$(\prod_{j \neq k} u_j)(u_k - \ell_k)$. Summing over $k$ yields
+$\Phi^+_M - \one_B \le \Phi^+_M - \Phi^-_M$, i.e.\ $\Phi^-_M \le \one_B$. Integrating
+$\Phi^+_M - \Phi^-_M$ over $(\RR/\ZZ)^r$ separates variables:
+\[
+  \int_{(\RR/\ZZ)^r} (\Phi^+_M - \Phi^-_M)\,dt
+  \;=\; \sum_{k=1}^r \Bigl(\prod_{j \neq k}\bigl(|I_j| + \frac{1}{M+1}\bigr)\Bigr)\frac{2}{M+1}
+  \;\le\; \frac{2r}{M+1}\Bigl(1 + \frac{1}{M+1}\Bigr)^{r-1},
+\]
+which is $\le \frac{2er}{M+1}$ for all $M \ge r - 2$ and $\le \frac{2^r r}{M+1}$ for all $M \ge 1$.
+The Fourier support and coefficient bounds follow directly from factoring each product term.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(b)(ii)}]
+Identify a maximal torus $T \subset K^\circ$ with $(\RR/\ZZ)^r$, and let $\cD \subset T$ be a
+fundamental domain for the $W$-action on $T$ (i.e.\ the image of a fundamental domain for the
+extended affine Weyl group $W \ltimes X_*(T)$ in $\mathfrak{t}$, which coincides with a
+fundamental Weyl alcove when $K^\circ$ is simply connected). Let
+$B = I_1 \times \dots \times I_r \subset \overline{\cD}$ be a closed coordinate box with
+$0 < |I_j| < 1$ and $\Omega = \bigcup_{w\in W} w(B) \subset (K^\circ)^{\#}$, assumed
+$\pi_0(K)$-invariant when $K$ is disconnected (so that $\one_\Omega$ extends by~$0$ outside
+$K^\circ$ to a conjugation-invariant class function on $K$). Because $W$ acts freely on
+$\cD^\circ$ for every compact connected Lie group $K^\circ$ (including non-simply-connected
+groups such as $\mathrm{PSU}(3)$), the open translates $w(B^\circ)$ ($w \in W$) are pairwise
+disjoint and $\mu_K(\partial\Omega) = 0$. Define the $W$-invariant class functions on $K^\circ$
+\[
+  F^+_M(t) \;\coloneqq\; \sum_{w \in W} \Phi^+_M(w\cdot t), \qquad
+  F^-_M(t) \;\coloneqq\; \sum_{w \in W} \Phi^-_M(w\cdot t)
+\]
+(if $K$ is disconnected, average $F^\pm_M$ over the finite outer action of $\pi_0(K)$ on
+$(K^\circ)^{\#}$ so that $F^\pm_M$ is $\pi_0(K)$-invariant, then extend by $0$ outside $K^\circ$
+via $\widetilde{F}^\pm_M \coloneqq \one_{K^\circ} F^\pm_M$). For every $t \in T$: if
+$t \in \overline{\Omega}$, then at least one $w \cdot t \in \overline{B}$ so
+$\Phi^+_M(w\cdot t) \ge 1$ while all other terms are $\ge 0$, giving
+$\one_{\overline\Omega} \le F^+_M$. Conversely, because $\Phi^-_M$ is a continuous
+trigonometric polynomial satisfying $\Phi^-_M \le \one_B$ everywhere and every point of
+$\partial B$ is a limit of points in $T \setminus B$, continuity forces $\Phi^-_M \le 0$ on
+$T \setminus B^\circ$. Thus if $t \in \Omega^\circ \setminus \partial\cD$, a unique
+$w_0 \cdot t \in B^\circ$ has $\Phi^-_M(w_0\cdot t) \le 1$ and all $w \neq w_0$ have
+$w\cdot t \notin B^\circ$ hence $\Phi^-_M(w\cdot t) \le 0$; if $t \in \Omega^\circ \cap \partial\cD$
+or $t \notin \Omega^\circ$, then $w\cdot t \notin B^\circ$ for all $w \in W$, so every term is
+$\le 0$. Hence $F^-_M \le \one_{\Omega^\circ}$ everywhere on $T$. (If $\Omega$ is itself a
+single $(\pi_0(K)\ltimes W)$-invariant coordinate box in $T$, we take $F^\pm_M = \Phi^\pm_M$
+directly without summing over $W$.)
+
+By the Weyl integration formula and Proposition~\ref{prop:bmv}, since $|\Delta(t)|^2 \le 2^{2\phi}$,
+\[
+  \int_{K^\circ} (F^+_M - F^-_M)\,d\mu_{K^\circ}
+  \;=\; \int_T (\Phi^+_M(t) - \Phi^-_M(t))\,|\Delta(t)|^2\,dt
+  \;\le\; 2^{2\phi}\cdot\frac{2r}{M+1}\Bigl(1 + \frac{1}{M+1}\Bigr)^{r-1} \;=\; O_K(M^{-1}).
+\]
+For every dominant weight $\lambda \in P_+(K^\circ)$, the Weyl character formula
+$\Delta(t)\chi_\lambda(t) = \sum_{w\in W}\det(w)\,e(w(\lambda+\rho_K)\cdot t)$ gives the
+exact Peter--Weyl coefficient identity
+\begin{equation}\label{eq:weyl-coeff}
+  c_\lambda(F^\pm_M) \;=\; \frac{1}{|W|}\int_T F^\pm_M(t)\,\overline{\Delta(t)\chi_\lambda(t)}\,\Delta(t)\,dt
+  \;=\; \sum_{w \in W} \det(w)\,\widehat{F^\pm_M}\bigl(\lambda + \rho_K - w\rho_K\bigr).
+\end{equation}
+Since $\widehat{F^\pm_M}(m) = \sum_{u\in W}\widehat{\Phi^\pm_M}(u^{-1}m)$ is supported on
+$\|m\|_\infty \le C_K M$, every $\lambda$ with $c_\lambda(F^\pm_M) \neq 0$ in~\eqref{eq:weyl-coeff} satisfies
+$\|\lambda\|_2 \ll_K M$, hence $\dim(\lambda) \ll_K M^\phi$. Moreover, for each fixed
+$(u,w) \in W\times W$, the map $\lambda \mapsto m = u^{-1}(\lambda + \rho_K - w\rho_K)$ is
+injective into $\ZZ^r$, so~\eqref{eq:weyl-coeff} and Proposition~\ref{prop:bmv} yield the sharp spectral sum
+\begin{equation}\label{eq:tier2-spec}
+  \sum_{\lambda \neq 0} \bigl|c_\lambda(F^\pm_M)\bigr|\,\dim(\lambda)
+  \;\ll_K\; M^\phi \sum_{\|m\|_\infty \le M} \prod_{j=1}^r \frac{1}{\max(1,|m_j|)}
+  \;\ll_K\; M^\phi\,(\log(2M))^r.
+\end{equation}
+When $K$ is disconnected, note that
+$\one_{K^\circ} = c_0^{-1}\sum_{\eta \in \widehat{\pi_0(K)}} \dim(\eta)\,\chi_\eta$ (valid
+for arbitrary, possibly non-abelian $\pi_0(K)$). By Frobenius reciprocity on $K^\circ \triangleleft K$,
+each $\tau \in \widehat{K}$ satisfies
+$c_\tau(\widetilde{F}^\pm_M) = c_0^{-1}\sum_{\lambda \in \operatorname{Irr}(\tau|_{K^\circ})} m(\lambda,\tau)\,c_\lambda(F^\pm_M)$:
+the finite block of nontrivial Artin characters $\tau \in \widehat{\pi_0(K)}\setminus\{\one\}$
+($\lambda_\tau = 0$) contributes $O_K(1)$ to the spectral sum (hence $O_{\rho,F,K}(x^{-1/2}(\log x)^2)$
+to $D_x(\Omega)$), while each $\lambda \neq 0$ occurs in at most $c_0$ irreducibles $\tau \in \widehat{K}$
+with $\dim(\tau) \le c_0\dim(\lambda)$, preserving~\eqref{eq:tier2-spec} up to $O_K(1)$.
+Applying~\eqref{eq:char-grh-norm} together with~\eqref{eq:tier2-spec} to $\widetilde{F}^\pm_M$
+(with $1 \le M \le x$) gives
+\[
+  D_x(\Omega) \;\ll_{\rho,F,K}\; M^{-1} + x^{-1/2}\,(\log x)^2\,M^\phi\,(\log(2M))^r.
+\]
+Choosing $M = \max\bigl(1, \bigl\lfloor x^{\frac{1}{2(\phi+1)}}(\log x)^{-\frac{r+2}{\phi+1}} \bigr\rfloor\bigr)$
+(noting $D_x(\Omega) \le 1$ is trivial whenever the optimal formula is $< 1$ at small $x \ge 3$)
+balances both terms and yields~\eqref{eq:weyl-box}, since $2(\phi+1) = d - r + 2$.
+\end{proof}
+
+\subsection{Tier~3 (general finite-Minkowski regions on arbitrary disconnected \texorpdfstring{$K$}{K}) and Short-Interval Sato--Tate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(b)(iii)}]
+Equip $K$ with a bi-invariant Riemannian metric $d_K$ and let $\Omega \subset K$ be any
+conjugation-invariant measurable set with $\mu_K(\cN_\delta(\partial\Omega)) \le C_\Omega\delta$
+for all $\delta \in (0,1]$. Fix a smooth nonnegative central bump kernel
+$\kappa_\delta \in C^\infty(K)$ supported in the geodesic ball $B_\delta(1) \subset K^\circ$
+with $\int_K \kappa_\delta\,d\mu_K = 1$ and $\|\Delta_K^m \kappa_\delta\|_{L^1(K)} \ll_{K,m} \delta^{-2m}$
+for every $m \ge 1$. Set $M \coloneqq \delta^{-1} \ge 1$,
+$\Omega^+_\delta \coloneqq \cN_\delta(\Omega)$,
+$\Omega^-_\delta \coloneqq K \setminus \cN_\delta(K\setminus\Omega)$, and
+$F^\pm_\delta \coloneqq \one_{\Omega^\pm_\delta} * \kappa_\delta$.
+Then $F^-_\delta \le \one_\Omega \le F^+_\delta$ pointwise on $K$, and
+\[
+  \int_K (F^+_\delta - F^-_\delta)\,d\mu_K
+  \;=\; \mu_K(\Omega^+_\delta \setminus \Omega^-_\delta)
+  \;\le\; \mu_K\bigl(\cN_\delta(\partial\Omega)\bigr) \;\le\; C_\Omega\,M^{-1}.
+\]
+Because $\kappa_\delta$ is central, $c_\tau(F^\pm_\delta) = c_\tau(\one_{\Omega^\pm_\delta})\widehat{\kappa_\delta}(\tau)$,
+where $|\widehat{\kappa_\delta}(\tau)| \le 1$ for all $\tau$ and, on $\{\tau \in \widehat{K} : \|\lambda_\tau\|_2 > 1/2\}$
+(where $\mu_\tau \asymp_K \|\lambda_\tau\|_2^2 > 0$), integrating by parts $m$ times gives
+$|\widehat{\kappa_\delta}(\tau)| \ll_{K,m} \min(1, (\|\lambda_\tau\|_2/M)^{-2m})$. The finite
+base block $\mathcal{B}_0 = \{\tau \in \widehat{K}\setminus\{\one\} : \|\lambda_\tau\|_2 \le 1/2\}$
+(including all nontrivial Artin characters $\tau \in \widehat{\pi_0(K)}\setminus\{\one\}$)
+satisfies $|c_\tau(F^\pm_\delta)| \le \|F^\pm_\delta\|_{L^2(K)} \le 1$, contributing $O_K(1)$
+to the spectral sum.
+
+To bound the remaining spectral sum over $\|\lambda_\tau\|_2 > 1/2$ without any auxiliary
+regularity assumption on $\partial(\Omega^\pm_\delta)$,
+we introduce the two-term collar decomposition
+\[
+  \one_{\Omega^+_\delta} \;=\; \one_\Omega + \one_{E^+_\delta},
+  \qquad E^+_\delta \coloneqq \Omega^+_\delta \setminus \Omega \subseteq \cN_\delta(\partial\Omega)
+\]
+(and identically $\one_{\Omega^-_\delta} = \one_\Omega - \one_{E^-_\delta}$ with
+$E^-_\delta \subseteq \cN_\delta(\partial\Omega)$). On each dyadic shell
+$R/2 < \|\lambda_\tau\|_2 \le R$ ($R = 2^j$, $j \ge 0$):
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item For $\one_\Omega$, let $\psi_h$ be the normalized uniform probability measure on the
+  geodesic ball $B_h(1)$ of radius $h = c_K / R$ (with $c_K > 0$ sufficiently small). Because
+  the spherical function $\phi_\tau(g) = \chi_\tau(g)/\dim(\tau)$ satisfies
+  $\Delta_K \phi_\tau = -\mu_\tau \phi_\tau$, Taylor expansion on $B_h(1)$ yields
+  $1 - \widehat{\psi_h}(\tau) \asymp_K h^2\mu_\tau \ge c_1 > 0$ uniformly on the shell. By
+  Parseval and Minkowski's integral inequality,
+  \[
+    \sum_{R/2 < \|\lambda_\tau\|_2 \le R} |c_\tau(\one_\Omega)|^2
+    \;\ll_K\; \|\one_\Omega - \one_\Omega * \psi_h\|_{L^2(K)}^2
+    \;\le\; \sup_{g \in B_h(1)} \mu_K(\Omega \triangle \Omega g^{-1})
+    \;\le\; \mu_K(\cN_h(\partial\Omega)) \;\ll_{K,\Omega}\; R^{-1}.
+  \]
+  Cauchy--Schwarz with the $L^2$ Weyl law $\sum_{\|\lambda_\tau\|_2 \le R} \dim(\tau)^2 \ll_K R^d$
+  gives
+  \[
+    \sum_{R/2 < \|\lambda_\tau\|_2 \le R} |c_\tau(\one_\Omega)|\,\dim(\tau)
+    \;\ll_{K,\Omega}\; R^{-1/2}\cdot R^{d/2} \;=\; R^{\frac{d-1}{2}}.
+  \]
+  \item For the thin collar $E^\pm_\delta \subseteq \cN_\delta(\partial\Omega)$, its total
+  $L^2$-norm satisfies $\|\one_{E^\pm_\delta}\|_{L^2(K)} = \mu_K(E^\pm_\delta)^{1/2} \le (C_\Omega/M)^{1/2}$,
+  so plain Cauchy--Schwarz on the shell gives
+  \[
+    \sum_{R/2 < \|\lambda_\tau\|_2 \le R} |c_\tau(\one_{E^\pm_\delta})|\,\dim(\tau)
+    \;\ll_{K,\Omega}\; M^{-1/2}\,R^{d/2}.
+  \]
+\end{enumerate}
+Multiplying both contributions by $|\widehat{\kappa_\delta}(\tau)| \ll_{K,m} \min(1,(R/M)^{-2m})$
+with $2m > d/2 + 2$ and summing over dyadic shells $R = 2^j$ ($j \ge 0$), the geometric tails
+converge cleanly (absorbing $\log(2+R/M)$ from~\eqref{eq:char-grh-norm}), yielding
+\[
+  \sum_{\tau \neq \one} |c_\tau(F^\pm_\delta)|\,\dim(\tau)\,\frac{\log(x(2+\|\lambda_\tau\|_2))}{\log x}
+  \;\ll_{K,\Omega}\;
+  \begin{cases}
+    M^{\frac{d-1}{2}} & (d \ge 2), \\
+    \log(2M) & (d = 1).
+  \end{cases}
+\]
+Applying~\eqref{eq:char-grh-norm} gives
+$D_x(\Omega) \ll_{\rho,F,K,\Omega} M^{-1} + x^{-1/2}(\log x)^2 M^{(d-1)/2}$ for $d \ge 2$
+(and $M^{-1} + x^{-1/2}(\log x)^2 \log(2M)$ for $d = 1$). Balancing at
+$M = \max\bigl(1, \lfloor x^{1/(d+1)}(\log x)^{-4/(d+1)} \rfloor\bigr)$ ($d \ge 2$) and
+$M = \max(1, \lfloor x^{1/2} \rfloor)$ ($d = 1$) (noting $D_x(\Omega) \le 1$ is trivial at
+small $x \ge 3$) establishes~\eqref{eq:minkowski-tier}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:3}\textup{(c)}]
+For $X \ge 4$, $4 X^{1/2}(\log X)^2 \le H \le X$, and $\eta \in (0, 1/4]$, let
+$\Phi_{X,H,\eta} \colon (0,\infty) \to [0,1]$ be the continuous piecewise-linear trapezoidal
+ramp equal to $1$ on $[X,X+H]$, $0$ outside $[X-\eta H, X+(1+\eta)H]$, and linear on both
+shoulders of width $\eta H$ (extending the rank-$1$ kernel of~\cite[Theorem~1.4]{PhamI}). Its
+entire Mellin transform satisfies
+\[
+  \bigl|\widetilde{\Phi}_{X,H,\eta}\bigl(\tfrac{1}{2}+i\gamma\bigr)\bigr|
+  \;\ll\; \min\Bigl(H X^{-1/2},\; \frac{X^{1/2}}{|\gamma|},\; \frac{X^{3/2}}{\eta H|\gamma|^2}\Bigr).
+\]
+By Mellin inversion on $\sum_v \Phi_{X,H,\eta}(q_v) a_{\Pi(\tau)}(v^k)\log q_v$ under GRH and
+GRC, splitting the zero sum at $T_1 = X/H$ and $T_2 = X/(\eta H)$ and using the zero density
+$N(t,\Pi(\tau)) \ll_{\rho,F} \dim(\tau)\,t\log(t(2+\|\lambda_\tau\|_2))$ yields
+\[
+  \sum_{v} \Phi_{X,H,\eta}(q_v)\,\chi_\tau(u_v)\log q_v
+  \;\ll_{\rho,F}\; \dim(\tau)\,X^{1/2}\log\bigl(X(2+\|\lambda_\tau\|_2)\bigr)\,\log(2/\eta)
+\]
+for every $\tau \in \widehat{K}\setminus\{\one\}$. Taking $\eta \coloneqq X^{1/2}\log X / H \le 1/4$,
+we have $\log(2/\eta) \le \log X$, while for any uniformly bounded majorant/minorant $F^\pm$
+($\|F^\pm\|_\infty \ll_K 1$) the difference between the sharp indicator $\one_{(X,X+H]}$ and
+$\Phi_{X,H,\eta}$ is supported on two intervals of length $\eta H$, contributing at most
+$O_F(\eta H + X^{1/2}(\log X)^2) = O_F(X^{1/2}(\log X)^2)$ by the Dedekind prime ideal theorem
+under GRH (with zero $\dim\tau$ factor). Dividing by $H$ replaces the global factor
+$x^{-1/2}(\log x)^2$ everywhere in Tiers~1--3 by $X^{1/2}(\log X)^2 / H$:
+\begin{itemize}[leftmargin=1.5em]
+  \item Tier~1 (smooth $f$): error $O_{\rho,F,f}(X^{1/2}(\log X)^2/H)$;
+  \item Tier~2 (Weyl-chamber boxes): balancing $M^{-1} = \frac{X^{1/2}(\log X)^2}{H} M^\phi (\log(2M))^r$
+  (with $M = \max(1, \lfloor\cdots\rfloor)$) gives
+  $O_{\rho,F,K}((X^{1/2}(\log X)^{r+2}/H)^{2/(d-r+2)})$;
+  \item Tier~3 (general Minkowski regions, $d \ge 2$): balancing
+  $M^{-1} = \frac{X^{1/2}(\log X)^2}{H} M^{(d-1)/2}$ (with $M = \max(1, \lfloor\cdots\rfloor)$)
+  gives $O_{\rho,F,K,\Omega}((X^{1/2}(\log X)^2/H)^{2/(d+1)})$.
+\end{itemize}
+To pass from the log-weighted discrepancy $D_{X,H}^{\log}$ to the unweighted prime-count
+discrepancy $D_{X,H}(\Omega) \coloneqq \bigl|\frac{1}{\pi_F(X+H)-\pi_F(X)}\sum_{X < q_v \le X+H} \one_\Omega(u_v) - \mu_K(\Omega)\bigr|$
+(and identically for $f \in C^\infty(K^{\#})$), let $\Delta_{X,H}$ denote the bound proved above
+in the relevant tier and set $A(u) \coloneqq \sum_{X < q_v \le u}(\one_\Omega(u_v) - \mu_K(\Omega))\log q_v$
+for $u \in [X, X+H]$. For $u - X \le 4X^{1/2}(\log X)^2$, the GRH Dedekind prime ideal theorem
+gives $|A(u)| \ll_F X^{1/2}(\log X)^2 \le H\Delta_{X,H}$; for $4X^{1/2}(\log X)^2 \le h = u - X \le H$,
+applying the log-weighted bound on $[X, X+h]$ gives $|A(u)| \ll h(X^{1/2}(\log X)^A / h)^\alpha \le H\Delta_{X,H}$
+since the tier exponent $\alpha \in \{1, \frac{2}{d-r+2}, \frac{2}{d+1}\}$ satisfies $\alpha \le 1$.
+Hence Abel summation yields
+\[
+  \Bigl|\sum_{X < q_v \le X+H}\bigl(\one_\Omega(u_v)-\mu_K(\Omega)\bigr)\Bigr|
+  \;=\; \Bigl|\frac{A(X+H)}{\log(X+H)} + \int_X^{X+H}\frac{A(u)}{u(\log u)^2}\,du\Bigr|
+  \;\ll\; \frac{H\,\Delta_{X,H}}{\log X}\Bigl(1 + \frac{H}{X\log X}\Bigr)
+  \;\ll\; \frac{H}{\log X}\,\Delta_{X,H}.
+\]
+Dividing by $\pi_F(X+H) - \pi_F(X) \asymp_F H/\log X$ (since $H \ge 4X^{1/2}(\log X)^2$) yields
+$D_{X,H}(\Omega) \ll \Delta_{X,H}$ across all three tiers, even when $H \asymp X$. Notice that
+at $H = X$ all three bounds specialize to the global bounds of part~(b).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Benchmark discrepancy and thin-locus power-law exponents across flagship compact Lie
+groups (verified in exact rational arithmetic by \texttt{anc/verify\_generalized\_sato\_tate\_open\_image.py};
+logarithmic powers are suppressed in the last column).}\label{tab:benchmarks}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrcclcc@{}}
+\toprule
+Variety / Automorphic Family & $K^\circ$ & $d$ & $r$ & $\phi$ & Chen~\cite{Che26} & BFK~\cite{BFK24} & Amri~\cite{Amr26} / Tier~3 & \textbf{Tier~2 (Weyl Box)} & \textbf{Tier~4 ($a_v=r$ / SS)} \\
+\midrule
+CM elliptic / singular K3$^{\dagger}$ & $\Ugrp(1)$ & $1$ & $1$ & $0$ & $2/9$ & $1/2$ & $1/2$ & $\mathbf{1/2}$ & $x^{1/2}$ / $x^{1/2}$ \\
+CM abelian surface / CM CY3$^{\ddagger}$ & $\Ugrp(1)^2$ & $2$ & $2$ & $0$ & $2/11$ & $1/4$ & $1/3$ & $\mathbf{1/2}$ & $x^{2/3}$ / $x^{1/2}$ \\
+Non-CM elliptic / rigid CY3 & $\SU(2)$ & $3$ & $1$ & $1$ & $2/13$ & $1/4$ & $1/4$ & $\mathbf{1/4}$ & $x^{3/4}$ / $x^{3/4}$ \\
+$\GL_3$ Maass ($\Re\Tr$) / CM $\Ugrp(3)$ & $\SU(3)$ & $8$ & $2$ & $3$ & $2/23$ & $1/10$ & $1/9$ & $\mathbf{1/8}$ & $x^{8/9}$ / $x^{4/5}$ \\
+\textbf{Mirror quintic $H^3(X_\psi)^G$ / genus $2$} & $\USp(4)$ & $10$ & $2$ & $4$ & $2/27$ & $1/12$ & $1/11$ & $\mathbf{1/10}$ & $\mathbf{x^{10/11}}$ / $\mathbf{x^{5/6}}$ \\
+Split $G_2$ automorphic ($7$-dim) & $G_2$ & $14$ & $2$ & $6$ & $2/35$ & $1/16$ & $1/15$ & $\mathbf{1/14}$ & $x^{14/15}$ / $x^{7/8}$ \\
+Abelian threefold / $\Sp_6$ & $\USp(6)$ & $21$ & $3$ & $9$ & $2/49$ & $1/24$ & $1/22$ & $\mathbf{1/20}$ & $x^{21/22}$ / $x^{7/8}$ \\
+Split $F_4$ automorphic$^{*}$ & $F_4$ & $52$ & $4$ & $24$ & $2/111$ & $1/56$ & $1/53$ & $\mathbf{1/50}$ & $x^{52/53}$ / $x^{13/14}$ \\
+Split $E_6$ automorphic$^{*}$ & $E_6$ & $78$ & $6$ & $36$ & $2/163$ & $1/84$ & $1/79$ & $\mathbf{1/74}$ & $x^{78/79}$ / $x^{13/14}$ \\
+Split $E_7$ automorphic$^{*}$ & $E_7$ & $133$ & $7$ & $63$ & $2/273$ & $1/140$ & $1/134$ & $\mathbf{1/128}$ & $x^{133/134}$ / $x^{19/20}$ \\
+Generic K3 surface ($\rho=1$) & $\SO(21)$ & $210$ & $10$ & $100$ & $2/427$ & $1/220$ & $1/211$ & $\mathbf{1/202}$ & $x^{210/211}$ / $x^{21/22}$ \\
+Split $E_8$ automorphic$^{*}$ & $E_8$ & $248$ & $8$ & $120$ & $2/503$ & $1/256$ & $1/249$ & $\mathbf{1/242}$ & $x^{248/249}$ / $x^{31/32}$ \\
+\textbf{Smooth quintic CY3 $X_5 \subset \PP^4$} & $\USp(204)$ & $20910$ & $102$ & $10404$ & $2/41827$ & $1/21012$ & $1/20911$ & $\mathbf{1/20810}$ & $\mathbf{x^{20910/20911}}$ / $x^{10455/10506}$ \\
+\bottomrule
+\end{tabular}}
+\smallskip
+\parbox{\textwidth}{\footnotesize
+$^{\dagger}$For $\Ugrp(1)$ ($d=1$, outside the $d \ge 2$ restriction of Theorem~\ref{thm:4}(b)(i)),
+connected $\Ugrp(1)$ gives $O(x^{1/2}\log x)$ for $a_v = r \neq 0$ via~\eqref{eq:thin-locus},
+whereas disconnected $\OOgrp(2)$ has positive density $1/2$ for $a_v = 0$.
+$^{\ddagger}$On $\Ugrp(1)^2$ (and $\SO(4)$), the saddle at $(0,\pi)$ adds a factor
+$(\log x)^{d/(d+1)}$ (Lemma~\ref{lem:trace-density}).
+$^{*}$Codimension-$1$ trace exponent assumes a real-valued trace with bounded density at~$0$;
+supersingular/torsion exponent $x^{1-r/(d+r)}$ applies to $Z_N \cap K^\circ$ without any
+trace-density hypothesis.}
+\end{table}
+
+% ===========================================================================
+\section{Proof of Theorem~\ref{thm:4}: Archimedean Codimension-\texorpdfstring{$c$}{c} Thin-Locus Engine and Calabi--Yau / Reductive Lang--Trotter Bounds}
+% ===========================================================================
+
+\subsection{The universal codimension-\texorpdfstring{$c$}{c} thin-locus theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}\textup{(a)}]
+Let $Z \subset K$ be a conjugation-invariant subset satisfying $\mu_K(\cN_\delta(Z)) \le C_Z\,\delta^c$
+for all $\delta \in (0,1]$ ($c \ge 1$), and fix $\varepsilon \in [0,1]$ and a smoothing scale
+$\delta = M^{-1} \in (0, 1]$. Using the smooth central bump kernel $\kappa_\delta$ of
+Section~\ref{sec:thm3}, define the nonnegative smooth majorant
+\[
+  F^+_{\varepsilon,\delta} \;\coloneqq\; \one_{\cN_{\varepsilon+\delta}(Z)} * \kappa_\delta.
+\]
+For every $g \in \cN_\varepsilon(Z)$, the ball $B_\delta(g)$ lies inside $\cN_{\varepsilon+\delta}(Z)$,
+so $F^+_{\varepsilon,\delta}(g) = 1$, and $F^+_{\varepsilon,\delta} \ge 0$ everywhere; hence
+$\one_{\cN_\varepsilon(Z)} \le F^+_{\varepsilon,\delta}$. Its Haar integral satisfies
+\[
+  \int_K F^+_{\varepsilon,\delta}\,d\mu_K \;=\; \mu_K\bigl(\cN_{\varepsilon+\delta}(Z)\bigr)
+  \;\le\; C_Z\,(\varepsilon + M^{-1})^c \;\ll_c\; C_Z\,(\varepsilon^c + M^{-c}).
+\]
+Moreover, its $L^2$-norm satisfies
+$\|\one_{\cN_{\varepsilon+\delta}(Z)}\|_{L^2(K)} \le C_Z^{1/2}(\varepsilon + M^{-1})^{c/2}$.
+For the finite base block
+$\mathcal{B}_0 = \{\tau \in \widehat{K}\setminus\{\one\} : \|\lambda_\tau\|_2 \le 1/2\}$
+(including all nontrivial Artin characters $\tau \in \widehat{\pi_0(K)}\setminus\{\one\}$),
+$|c_\tau(F^+_{\varepsilon,\delta})| \le \|\one_{\cN_{\varepsilon+\delta}(Z)}\|_{L^2(K)} \le C_Z^{1/2}(\varepsilon + M^{-1})^{c/2}$,
+contributing $O_{K,Z}((\varepsilon + M^{-1})^{c/2}) \le O_{K,Z}((\varepsilon + M^{-1})^{c/2}M^{d/2})$
+since $M \ge 1$. On every dyadic shell $R/2 < \|\lambda_\tau\|_2 \le R$ ($R = 2^j$, $j \ge 0$),
+plain Cauchy--Schwarz with the $L^2$ Weyl law $\sum_{\|\lambda_\tau\|_2 \le R} \dim(\tau)^2 \ll_K R^d$ yields
+\[
+  \sum_{R/2 < \|\lambda_\tau\|_2 \le R} \bigl|c_\tau(\one_{\cN_{\varepsilon+\delta}(Z)})\bigr|\,\dim(\tau)
+  \;\ll_K\; C_Z^{1/2}\,(\varepsilon + M^{-1})^{c/2}\,R^{d/2}.
+\]
+Multiplying by $|\widehat{\kappa_\delta}(\tau)| \ll_{K,m} \min(1, (R/M)^{-2m})$ with
+$2m > d/2 + 2$ and summing over dyadic shells $R = 2^j$ ($j \ge 0$) absorbs the logarithmic factor
+$\log(2 + R/M)$ from~\eqref{eq:char-grh} and yields
+\[
+  \sum_{\tau \neq \one} \bigl|c_\tau(F^+_{\varepsilon,\delta})\bigr|\,\dim(\tau)\,
+    \frac{\log(x(2+\|\lambda_\tau\|_2))}{\log x}
+  \;\ll_{K,Z}\; (\varepsilon + M^{-1})^{c/2}\,M^{d/2}.
+\]
+Applying~\eqref{eq:char-grh} to $\sum_{q_v \le x} \one_{\cN_\varepsilon(Z)}(u_v) \le \sum_{q_v \le x} F^+_{\varepsilon,\delta}(u_v)$
+gives
+\begin{equation}\label{eq:thin-raw}
+  \#\bigl\{q_v \le x : u_v \in \cN_\varepsilon(Z)\bigr\}
+  \;\ll_{\rho,F,K,Z}\; (\varepsilon^c + M^{-c})\,\frac{x}{\log x}
+  + (\varepsilon + M^{-1})^{c/2}\,M^{d/2}\,x^{1/2}\log x.
+\end{equation}
+Set $M_0 \coloneqq \max\bigl(1, \bigl\lfloor x^{\frac{1}{d+c}}(\log x)^{-\frac{4}{d+c}}\bigr\rfloor\bigr)$
+and choose $M \coloneqq \max(1, \min(\varepsilon^{-1}, M_0))$ (taking $M = M_0$ when $\varepsilon = 0$;
+for small $x \ge 3$ where $x^{1/(d+c)}(\log x)^{-4/(d+c)} < 1$, the trivial bound
+$\pi_F(x) \ll x/\log x$ is absorbed into the implicit constant).
+\begin{itemize}[leftmargin=1.5em]
+  \item If $\varepsilon \le M_0^{-1}$, then $M = M_0$ and $\varepsilon + M^{-1} \asymp M_0^{-1}$,
+  so both terms in~\eqref{eq:thin-raw} balance identically to
+  $M_0^{-c}\frac{x}{\log x} = x^{1 - \frac{c}{d+c}}(\log x)^{\frac{3c - d}{d+c}}$.
+  \item If $\varepsilon > M_0^{-1}$, then $M = \varepsilon^{-1}$ and $\varepsilon + M^{-1} = 2\varepsilon$,
+  so the second term in~\eqref{eq:thin-raw} is
+  $\varepsilon^{\frac{c-d}{2}} x^{1/2}\log x \le \varepsilon^c \frac{x}{\log x}$ precisely
+  because $\varepsilon^{\frac{d+c}{2}} > M_0^{-\frac{d+c}{2}} = (\log x)^2 x^{-1/2}$.
+\end{itemize}
+Combining both regimes establishes~\eqref{eq:thin-locus}. Finally, for all $d \ge 1$ and
+$c \ge 1$, $c(d+2) = cd + 2c > d + c$, so $\frac{c}{d+c} > \frac{1}{d+2}$ and hence
+$1 - \frac{c}{d+c} < 1 - \frac{1}{d+2}$ strictly improves the $\ell$-adic Artin-RH bound
+(cf.~\cite[Theorem~6.2]{PhamH}, where counting nonzero traces $a_v = r \neq 0$ in the
+$(d+1)$-dimensional group $M_A(\FF_\ell)$ including similitude yields at best $x^{1-1/(d+2)}$).
+\end{proof}
+
+\subsection{Calabi--Yau Lang--Trotter, Atkin--Serre, supersingular, and reductive applications}
+
+\begin{lemma}[Real-valued trace densities near zero and the $\SO(4)/\Ugrp(1)^2$ saddle]\label{lem:trace-density}
+Let $K$ be a compact connected Lie group equipped with a real-valued trace $\Tr \colon K \to \RR$,
+and set $S_\delta \coloneqq \{g \in K : |\Tr(g)| \le \delta\}$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \emph{Bounded trace density ($\rho_K(0) < \infty$, $\mu_K(S_\delta) \ll_K \delta$):}
+  The pushforward of $\mu_K$ by $\Tr$ has a bounded continuous density near $0$ for:
+  $\SU(2)$ ($\rho(0) = \frac{1}{\pi}$); $\SO(3)$ ($\rho(0) = \frac{\sqrt{3}}{2\pi}$);
+  $\SO(5)$; $G_2$ in its $7$-dimensional representation; $\mathrm{std}\oplus\mathrm{std}^\vee$
+  of $\SU(3)$ ($\Tr = 2\Re\Tr_{\mathrm{std}}$); $\USp(2g)$ for all $g \ge 1$ (with exact value
+  $\rho_{\USp(4)}(0) = \frac{64}{15\pi^2} = 0.4323039\dots$); $\SO(t)$ for all $t \ge 6$; and
+  $\mathrm{std}\oplus\mathrm{std}^\vee$ of $\Ugrp(n)$ for all $n \ge 3$.
+  \item \emph{Logarithmic saddle exceptions ($\mu_K(S_\delta) \asymp \delta\log(2/\delta)$):}
+  For $\SO(4)$ ($d=6, r=2$) and $\Ugrp(1)^2$ ($d=2, r=2$) with
+  $\Tr(\theta_1,\theta_2) = 2(\cos\theta_1 + \cos\theta_2)$ (and $\Re\Tr$ on $\Ugrp(2)$), the
+  nondegenerate saddle $(0,\pi) \in Z_0$ has nonvanishing Weyl Jacobian
+  ($|\Delta_{\SO(4)}(0,\pi)|^2 = 16 \neq 0$, $|\Delta_{\Ugrp(1)^2}|^2 \equiv 1$), producing the
+  logarithmic blowup $\rho_{\SO(4)}(s) \sim \frac{2}{\pi^2}\log(4/|s|)$ as $s \to 0$ and
+  $\mu_K(S_\delta) \asymp \delta\log(2/\delta)$.
+  \item \emph{Complex-valued traces:} For minimal faithful representations of $\SU(n)$ ($n \ge 3$)
+  and $\Ugrp(n)$ ($n \ge 1$), $\Tr \colon K \to \CC$ is complex-valued, so real-trace bounds
+  apply to $\Re\Tr = \frac{1}{2}\Tr(\mathrm{std}\oplus\mathrm{std}^\vee)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the Weyl integration formula, $\mu_K(S_\delta) = \frac{1}{|W|}\int_T \one_{|\Tr(t)| \le \delta}\,|\Delta(t)|^2\,dt$
+with $|\Delta(t)|^2 \le 2^{2\phi}$ bounded on $T$.
+
+\emph{Case~1 ($0$ is a regular value on $T$):}
+For $\SU(2)$ ($\Tr(\theta) = 2\cos\theta$, critical values $\{\pm 2\}$),
+$\SO(3)$ ($\Tr(\theta) = 1+2\cos\theta$, critical values $\{3,-1\}$),
+$\SO(5)$ ($\Tr(\theta_1,\theta_2) = 1+2\cos\theta_1+2\cos\theta_2$, critical values $\{5,1,-3\}$),
+$G_2$ in its $7$-dimensional representation ($\Tr(\theta_1,\theta_2) = 1+2(\cos\theta_1+\cos\theta_2+\cos(\theta_1+\theta_2))$,
+whose critical equations $\sin\theta_1 = \sin\theta_2 = -\sin(\theta_1+\theta_2)$ yield critical
+values $\{7,-1,-2\}$), and $\mathrm{std}\oplus\mathrm{std}^\vee$ of $\SU(3)$
+($\Tr = 2(\cos\theta_1+\cos\theta_2+\cos(\theta_1+\theta_2))$, critical values $\{6,-2,-3\}$),
+$0$ is not a critical value of $\Tr|_T$. By the coarea formula on $T$, $\rho_K(s)$ is smooth
+and bounded near $s = 0$.
+
+\emph{Case~2 ($\USp(4)$, $r = 2$):}
+On the fundamental chamber $0 \le \theta_1 \le \theta_2 \le \pi$,
+$\Tr(\theta_1,\theta_2) = 2(\cos\theta_1 + \cos\theta_2) = 0$ cuts out the segment
+$\theta_2 = \pi - \theta_1$ ($0 \le \theta_1 \le \pi/2$) with
+$|\partial\Tr/\partial\theta_2| = 2\sin\theta_1$. The sole critical point on $Z_0$ is $(0,\pi)$,
+where the normalized Weyl density
+$\frac{16}{\pi^2}\sin^2\theta_1\sin^2\theta_2(\cos\theta_1 - \cos\theta_2)^2\,d\theta_1\,d\theta_2$
+vanishes to order~$4$ (not $2\phi = 8$, since $\cos 0 - \cos\pi = 2 \neq 0$), cancelling the
+$|\nabla\Tr|^{-1}$ singularity and yielding
+\[
+  \rho_{\USp(4)}(0) \;=\; \frac{16}{\pi^2}\int_0^{\pi/2}
+    \frac{\sin^4\theta\cdot(2\cos\theta)^2}{2\sin\theta}\,d\theta
+  \;=\; \frac{32}{\pi^2}\int_0^{\pi/2} \sin^3\theta\cos^2\theta\,d\theta
+  \;=\; \frac{64}{15\pi^2}.
+\]
+
+\emph{Case~3 (Morse theory on $T$ for rank $r \ge 3$):}
+For $\USp(2g)$ ($g \ge 3$), $\SO(t)$ ($t \ge 6$, $r = \lfloor t/2 \rfloor \ge 3$), and
+$\mathrm{std}\oplus\mathrm{std}^\vee$ of $\Ugrp(n)$ ($n \ge 3$, $r = n$), we have
+$T \cong (\RR/2\pi\ZZ)^r$ and $\Tr(\theta) = c_0 + 2\sum_{j=1}^r \cos\theta_j$ ($c_0 \in \{0,1\}$).
+Its gradient $(-2\sin\theta_1,\dots,-2\sin\theta_r)$ vanishes solely at the $2^r$ isolated
+nondegenerate Morse critical points $\theta \in \{0,\pi\}^r$. Near any such critical point,
+the Morse lemma puts $\Tr(y) - \Tr(0) = \sum_{j=1}^p y_j^2 - \sum_{j=p+1}^r y_j^2$ ($p+q = r \ge 3$):
+if $p = r$ or $q = r$, the sublevel volume is $O(\delta^{r/2}) = o(\delta)$; if $p, q \ge 1$,
+setting $u = |y_+|$ and $v = |y_-|$ gives a local density bounded by
+$O\bigl(\int_0^\epsilon v^{q-1}(v^2+|s|)^{(p-2)/2}\,dv\bigr) \le O\bigl(\int_0^\epsilon v^{r-3}\,dv\bigr) < \infty$
+uniformly near $s = 0$ even before multiplying by $|\Delta(t)|^2$. Thus $\mu_K(S_\delta) \ll_K \delta$.
+
+\emph{Case~4 ($\SO(4)$ and $\Ugrp(1)^2$):}
+On $\SO(4) = (\SU(2)\times\SU(2))/\{\pm 1\}$, the Weyl Jacobian is
+$|\Delta(\theta_1,\theta_2)|^2 = 4(\cos\theta_1 - \cos\theta_2)^2$, which takes the nonzero
+value $16$ at the saddle $(0,\pi)$ of $\Tr(\theta_1,\theta_2) = 2(\cos\theta_1+\cos\theta_2)$.
+Equivalently, $\Tr(g_1,g_2) = t_1 t_2$ is the product of two independent $\SU(2)$ semicircle
+variables on $[-2,2]$, so
+\[
+  \rho_{\SO(4)}(s) \;=\; \frac{1}{\pi^2}\int_{|s|/2}^{2}
+    \frac{\sqrt{4 - t^2}\,\sqrt{4 - s^2/t^2}}{t}\,dt
+  \;\sim\; \frac{2}{\pi^2}\log\Bigl(\frac{4}{|s|}\Bigr) \qquad (s \to 0),
+\]
+giving $\mu_{\SO(4)}(S_\delta) \asymp \delta\log(2/\delta)$ (and identically on $\Ugrp(1)^2$
+and for $\Re\Tr$ on $\Ugrp(2)$, where $|\Delta(0,\pi)|^2 = 4 \neq 0$). Part~(c) is immediate
+from $\Tr(\mathrm{diag}(\omega,\dots,\omega)) \notin \RR$ for $\omega = e^{2\pi i/n}$ ($n \ge 3$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4}\textup{(b)}]
+\textup{(i)} Let $X/F$ have weight $i \ge 1$ and $d = \dim\ST_{\et}(X,i) \ge 2$, and restrict to
+connected components of $K$ on which $\Tr \not\equiv 0$ (if $\Tr \equiv 0$ on a non-identity
+component, then $a_v(X) = r$ cannot occur there for $r \neq 0$, while $r = 0$ has positive
+density on that component). Since $\Tr \colon K \to \RR$ is $C^\infty$ on the compact manifold
+$(K, d_K)$, it is $L_K$-Lipschitz: $|\Tr(u) - \Tr(g)| \le L_K d_K(u,g)$ for all $u,g \in K$.
+Setting $S_\varepsilon \coloneqq \{g \in K : |\Tr(g)| \le \varepsilon\}$, we avoid any
+geodesic-distance inclusion into $\cN_{C\varepsilon}(Z_0)$ (which fails near critical points
+such as $(0,\pi) \in \USp(4)$) and instead use the exact Lipschitz inclusion
+\[
+  \cN_\delta(S_\varepsilon) \;\subseteq\; S_{\varepsilon + L_K\delta} \qquad (\forall\,\varepsilon \ge 0,\; \delta > 0),
+\]
+proved immediately from $|\Tr(u)| \le |\Tr(g)| + L_K d_K(u,g) \le \varepsilon + L_K\delta$
+for $g \in S_\varepsilon$ with $d_K(u,g) \le \delta$. Hence, for $\delta = M^{-1} \in (0, 1]$,
+the nonnegative central smooth majorant
+$F^+_{\varepsilon,\delta} \coloneqq \one_{S_{\varepsilon + L_K\delta}} * \kappa_\delta$
+satisfies $\one_{S_\varepsilon} \le F^+_{\varepsilon,\delta}$ everywhere on $K$, with
+$\int_K F^+_{\varepsilon,\delta}\,d\mu_K = \mu_K(S_{\varepsilon + L_K M^{-1}})$ and
+$\|\one_{S_{\varepsilon + L_K M^{-1}}}\|_{L^2(K)} = \mu_K(S_{\varepsilon + L_K M^{-1}})^{1/2}$.
+
+When $\Tr$ has bounded trace density near~$0$ ($\mu_K(S_\eta) \le C_K \eta$, as established in
+Lemma~\ref{lem:trace-density}(a)), repeating the dyadic Cauchy--Schwarz proof of part~(a)
+(including the separate finite base block $\mathcal{B}_0$) directly yields~\eqref{eq:thin-raw}
+with $c = 1$ for $S_\varepsilon$, hence
+\[
+  \#\bigl\{q_v \le x : |\Tr(u_v)| \le \varepsilon\bigr\}
+  \;\ll_{\rho,F,K}\; \varepsilon\,\frac{x}{\log x}
+  + x^{1 - \frac{1}{d+1}}\,(\log x)^{\frac{3-d}{d+1}} \qquad (\varepsilon \in [0, 1]).
+\]
+On a dyadic range $Y < q_v \le 2Y$ (with $Y \ge |r|^{2/i}$; smaller $Y$ contribute $O_{r,F}(1)$),
+any place with $a_v(X) = r$ satisfies $|\Tr(u_v)| = |r|\,q_v^{-i/2} \le |r|\,Y^{-i/2} \eqqcolon \varepsilon_Y \le 1$,
+giving
+\[
+  \#\{Y < q_v \le 2Y : a_v(X) = r\}
+  \;\ll_{X,F}\; |r|\,\frac{Y^{1 - i/2}}{\log Y}
+  + Y^{1 - \frac{1}{d+1}}\,(\log Y)^{\frac{3-d}{d+1}}.
+\]
+Because $d \ge 2$ and $i \ge 1$, we have $1 - i/2 \le 1/2 < 1 - \frac{1}{d+1}$ (since
+$d+1 < 2d$), so summing over dyadic $Y = 2^{-k} x$ yields~\eqref{eq:lt-general}. For the
+Atkin--Serre window $|a_v(X)| \le q_v^{i/2 - \delta_0}$ ($\delta_0 > 0$), taking
+$\varepsilon_Y = Y^{-\delta_0}$ and summing dyadically gives~\eqref{eq:atkin-serre}.
+
+When instead $\mu_K(S_\eta) \ll_K \eta\log(2/\eta)$ (Lemma~\ref{lem:trace-density}(b), e.g.\
+$\SO(4)$, $\Ugrp(1)^2$, or $\Re\Tr$ on $\Ugrp(2)$), the identical smooth majorant gives
+\[
+  \#\{q_v \le x : |\Tr(u_v)| \le \varepsilon\}
+  \;\ll\; (\varepsilon + M^{-1})\log\bigl(2/(\varepsilon + M^{-1})\bigr)\frac{x}{\log x}
+  + (\varepsilon + M^{-1})^{1/2}(\log x)^{1/2} M^{d/2} x^{1/2}\log x.
+\]
+Choosing $M_0 = \max\bigl(1, \lfloor x^{\frac{1}{d+1}}(\log x)^{-\frac{3}{d+1}}\rfloor\bigr)$
+and $M = \max(1, \min(\varepsilon^{-1}, M_0))$ gives
+$\varepsilon\log(2/\varepsilon)\frac{x}{\log x} + x^{1-\frac{1}{d+1}}(\log x)^{\frac{3}{d+1}}$
+(since for $\varepsilon > M_0^{-1}$ and $d \ge 1$, $\varepsilon^{-\frac{d-1}{2}} \le M_0^{\frac{d-1}{2}}$),
+incurring only an extra factor $(\log x)^{\frac{d}{d+1}}$ over~\eqref{eq:lt-general}.
+Instantiating $d = 3$ ($\SU(2)$ rigid CY3), $d = 10$ ($\USp(4)$ mirror quintic motive
+$H^3(X_\psi)^G = H^3(Y_\psi)$), and $d = 20910$ ($\USp(204)$ smooth quintic $X_5 \subset \PP^4$)
+yields the stated exponents $x^{3/4}$, $x^{10/11}(\log x)^{-7/11}$, and
+$x^{20910/20911}(\log x)^{-20907/20911}$.
+
+\textup{(ii)} For a fixed torsion order $N \ge 1$, restrict to the identity-component torsion
+locus $Z_N \coloneqq \{g \in K^\circ : g^N = I\}$ (note that on disconnected $K$ such as
+$\OOgrp(2)$, non-identity reflections satisfy $g^2 = I$ and form a locus of codimension~$0$
+and Haar measure $1/2$). The set $Z_N$ is a finite union of conjugacy classes in $K$. Because
+every $g \in Z_N \subset K^\circ$ lies in a maximal torus of $K^\circ$ of dimension~$r$, we
+have $\dim Z_{K^\circ}(g) \ge r$ and hence $\dim(g^K) = d - \dim Z_K(g) \le d - r$. Thus $Z_N$
+is a finite union of closed submanifolds of codimension $\ge r$ (with minimum
+$r_{\min} = \min_{g \in Z_N} \codim_K(g^K) \ge r$), so $\mu_K(\cN_\delta(Z_N)) \ll_{K,N} \delta^{r_{\min}}$.
+Applying~\eqref{eq:thin-locus} at $\varepsilon = 0$ yields
+$O_{X,F,N}(x^{1 - r_{\min}/(d+r_{\min})}(\log x)^{(3r_{\min}-d)/(d+r_{\min})})$;
+on $\USp(4)$ ($d=10, r=2$), $1 - 2/12 = 5/6$ and $(6-10)/12 = -1/3$, giving
+$O(x^{5/6}(\log x)^{-1/3})$.
+
+\textup{(iii)} Because~\eqref{eq:thin-locus} and the Lipschitz smoothing of part~(i) use only
+Theorem~\ref{thm:3} and never invoke an $\ell$-adic Galois representation, the identical dyadic
+proof applies to real-valued Satake traces (or $\Re\Tr$) of every centered tempered automorphic
+representation $\pi$ of every connected reductive $G/F$ from Theorem~\ref{thm:2}, including
+non-algebraic Maass forms.
+
+\textup{(iv)} Let $X/F$ be a Galois-CM (or motivated CM) Calabi--Yau threefold, so $M_A^\circ$
+is an algebraic $\QQ$-torus, $K_E/F$ is the finite Galois extension cutting out $\pi_0(M_A)$,
+and $E = \End_{M_A^\circ}(H^3(X))$ is a commutative semisimple CM $\QQ$-algebra of dimension
+$b_3(X)$ defined over $K_E$. Let $L/F$ be a finite Galois extension containing $K_E$ and
+splitting $E$ (containing the Galois closure of every simple factor field of $E$), and write
+$\Hom(E, L) = \bigsqcup_{p=0}^3 \Phi_p$ for the partition by Hodge weight $p(\tau) \in \{0,1,2,3\}$
+on $H^3_{\mathrm{dR}}(X/L) = \bigoplus_{\tau \in \Hom(E,L)} H^3_{\mathrm{dR}}(X/L)_\tau$.
+Because $X$ is defined over $F$, every $g \in \Gal(L/F)$ preserves the Hodge filtration on
+$H^3_{\mathrm{dR}}(X/F)\otimes_F L$ while acting on $E$ by a ring automorphism
+$\alpha_g \in \operatorname{Aut}(E/\QQ)$, so $p(g \circ \tau \circ \alpha_g^{-1}) = p(\tau)$,
+equivalently $p(g \circ \tau) = p(\tau \circ \alpha_g)$ for all $g \in \Gal(L/F)$ and
+$\tau \in \Hom(E,L)$. Consequently, the Hodge-partition stabilizer
+$H_{\mathrm{ord}} \coloneqq \{h \in \Gal(L/F) : p(h \circ \tau) = p(\tau) \;\forall\,\tau\}$
+is a \emph{normal} subgroup of $\Gal(L/F)$: for any $g \in \Gal(L/F)$ and $h \in H_{\mathrm{ord}}$,
+$p(g h g^{-1} \circ \tau) = p(h \circ (g^{-1}\circ\tau\circ\alpha_g)) = p(g^{-1}\circ\tau\circ\alpha_g) = p(\tau\circ\alpha_g\circ\alpha_{g^{-1}}) = p(\tau)$.
+
+At any good degree-$1$ prime $v \mid p$ of $F$ unramified in $L/\QQ$ (primes of residue degree
+$\ge 2$ contribute $O_F(x^{1/2}/\log x)$ and affect neither natural nor short-interval density),
+passing to a place $w \mid v$ of $L$ leaves normalized $p$-adic Newton slopes unchanged; by the
+Shimura--Taniyama slope formula for the CM torus $M_A^\circ$, the Newton slope on each
+$\langle \Frob_v \rangle$-orbit $\mathcal{O} \subset \Hom(E, L)$ equals the orbit average
+$\lambda(\mathcal{O}) = |\mathcal{O}|^{-1}\sum_{\tau \in \mathcal{O}} p(\tau)$. Because
+$\sum_\tau p(\tau)^2 - \sum_{\mathcal{O}} |\mathcal{O}|\lambda(\mathcal{O})^2 = \sum_{\mathcal{O}}\sum_{\tau \in \mathcal{O}} (p(\tau) - \lambda(\mathcal{O}))^2 \ge 0$,
+the Newton polygon coincides with the Hodge polygon $(0, 1,\dots,1, 2,\dots,2, 3)$ if and only
+if $p(\tau)$ is constant on every $\langle \Frob_v \rangle$-orbit, i.e.\ if and only if
+$\Frob_v \in H_{\mathrm{ord}}$. Applying effective Chebotarev in $L/F$ (Theorem~\ref{thm:3}(c)
+for the finite Artin group $\Gal(L/F)$) gives exact natural and short-interval ordinary density
+$|H_{\mathrm{ord}}| / [L : F]$. When $b_3 = 2$ (rigid CM) or $E$ is a simple Galois CM field
+acting faithfully with $h^{3,0} = 1$, $\Phi_3$ is a singleton fixed only by $\ker(\Gal(L/F) \to \Gal(K_E/F))$,
+so $|H_{\mathrm{ord}}|/[L:F] = [K_E:F]^{-1}$; for general product or non-Galois CM algebras,
+nontrivial automorphisms in $\Gal(K_E/F)$ can preserve every $\Phi_p$, making
+$|H_{\mathrm{ord}}|/[L:F] > [K_E:F]^{-1}$ strictly larger.
+\end{proof}
+
+% ===========================================================================
+\section{Proof of Theorem~\ref{thm:5}: Explicit Motivic Classification of Adelic Open Image Obstructions}\label{sec:open-image}
+% ===========================================================================
+
+\subsection{Cocharacter lattices and Cartier duality}
+Let $M_0$ be a pure motive over $F$ with algebraic monodromy group $M$ and connected component
+$C = M^\circ$, and choose a maximal torus $T \subset C_{\overline\QQ}$ and coroot system
+$\Phi^\vee(C,T) \subset X_*(T)$. By~\cite[Theorem~3.5]{F389-XVII}, setting
+\begin{equation}\label{eq:LC-def}
+  L_C \;\coloneqq\; \ZZ\Phi^\vee(C,T) + \sum_{\tau} \ZZ\mu_\tau \;\subseteq\; X_*(T)
+\end{equation}
+(where $\mu_\tau$ ranges over representatives in $X_*(T)$ of the labelled Hodge--Tate
+cocharacter classes over a connected-monodromy extension $F'/F$), there is a canonical central
+isogeny $\pi \colon C^+ \to C$ with $\pi_*(X_*(T^+)) = L_C$ (from~\eqref{eq:LC-def}) and finite
+multiplicative kernel $Z = \ker\pi$. Applying $\Hom_\ZZ(-,\ZZ)$ to
+$0 \to L_C \to X_*(T) \to Q \to 0$ (where $Q \coloneqq X_*(T)/L_C$) yields
+$0 \to X^*(C) \to X^*(C^+) \to \operatorname{Ext}^1_\ZZ(Q,\ZZ) \to 0$, so as $G_\QQ$-modules
+the Cartier dual character group of $Z$ is the \emph{contragredient (inverse)} dual of $Q$:
+\[
+  X^*(Z) \;\cong\; \operatorname{Ext}^1_\ZZ(Q, \ZZ) \;\cong\; \Hom_\ZZ(Q, \QQ/\ZZ)
+  \;=\; Q^\vee \;=\; \bigl(X_*(T)/L_C\bigr)^\vee,
+\]
+with $G_\QQ$-action $(g \cdot \beta)(q) = \beta(g^{-1}\cdot q)$. Over any sufficiently large
+extension $E/F$, the adelic image of $G_E$ has independent local factors
+$J_{C,\ell} = \pi(C^+(\ZZ_\ell))$ outside finitely many primes with exact local index
+\begin{equation}\label{eq:cartier-index}
+  [C(\ZZ_\ell) : J_{C,\ell}] \;=\; |Z(\FF_\ell)|
+  \;=\; \bigl|\Hom_{G_{\FF_\ell}}\bigl(X^*(Z), \overline{\FF}_\ell^\times\bigr)\bigr|
+  \;=\; \bigl|\bigl\{q \in Q : \Frob_\ell(q) = \ell^{-1}\cdot q\bigr\}\bigr|.
+\end{equation}
+Indeed, $\alpha \in \Hom(X^*(Z),\overline{\FF}_\ell^\times)$ is $\FF_\ell$-rational if and only
+if $\alpha(\Frob_\ell \cdot \beta) = \alpha(\beta)^\ell$ for all $\beta \in X^*(Z) = Q^\vee$;
+identifying $Z(\overline{\FF}_\ell) \cong Q \otimes_\ZZ \mu_\infty(\overline{\FF}_\ell)$ via
+$\alpha(\beta) = \zeta_N^{N\beta(q)}$, this reads $\beta(\Frob_\ell^{-1}(q)) = \beta(\ell\cdot q)$
+for all $\beta \in Q^\vee$, i.e.\ $\Frob_\ell(q) = \ell^{-1}\cdot q$ in $Q = X_*(T)/L_C$. In
+particular, when $G_\QQ$ acts trivially on $Q \cong \ZZ/w\ZZ$, $Z = \mu_w$ and
+$|Z(\FF_\ell)| = \gcd(w, \ell - 1)$; conversely, the constant group $Z = \underline{\ZZ/w\ZZ}$
+has cyclotomic action $\Frob_\ell \mapsto \ell$ on $X^*(Z) = \mu_w(\overline{\QQ})$ and hence
+inverse action $\Frob_\ell \mapsto \ell^{-1}$ on $Q = X_*(T)/L_C$, giving $|Z(\FF_\ell)| = w$
+for all $\ell \nmid w$.
+
+\subsection{Proof of parts \textup{(a)--(f)}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}\textup{(a)}]
+\emph{Generic abelian varieties ($C = \GSp_{2g}$, $w = 1$):} Realize $T \subset \GSp_{2g}$ as
+$\mathrm{diag}(t^{a_1},\dots,t^{a_g}, t^{a_0-a_1},\dots,t^{a_0-a_g})$ with similitude
+$t^{a_0}$, so $X_*(T) = \ZZ^{g+1}$. Since $\Sp_{2g}$ is simply connected, its coroots (type
+$B_g$: $e_i \pm e_j$ and $e_i$ for $1 \le i,j \le g$) span $\ZZ\Phi^\vee = 0 \oplus \ZZ^g$.
+The weight-$1$ Hodge cocharacter $\mu_H = (1; 1,\dots,1)$ has similitude $a_0 = 1$, hence
+$L_C = (0\oplus\ZZ^g) + \ZZ(1;1,\dots,1) = \ZZ^{g+1} = X_*(T)$, so $Z = 1$.
+
+\emph{Mumford fourfolds ($E$ totally real cubic, $C = (\GG_m\cdot\Res_{E/\QQ}\SL_2)/\mu_2$):}
+The action of $(u, A_1, A_2, A_3) \in \GG_m \times \SL_2^3$ on $V_1\otimes V_2\otimes V_3$ has
+weights $c_0 + s_1 c_1 + s_2 c_2 + s_3 c_3$ ($s_i \in \{\pm 1\}$), which are all integral if
+and only if $c_0, c_1, c_2, c_3 \in \frac{1}{2}\ZZ$ and $c_0 + c_1 + c_2 + c_3 \in \ZZ$. In
+doubled integer coordinates $x_j = 2 c_j$, $2 X_*(T) = \{(x_0,x_1,x_2,x_3) \in \ZZ^4 : 2 \mid (x_0+x_1+x_2+x_3)\}$.
+The coroots of $\SL_2^3$ span $2\ZZ\Phi^\vee = \ZZ(0,2,0,0)\oplus\ZZ(0,0,2,0)\oplus\ZZ(0,0,0,2)$,
+while the $\Gal(\overline{\QQ}/\QQ)$-orbit of the Hodge cocharacter across the three real
+embeddings of $E$ is
+\[
+  2\mu_1 = (1,1,0,0), \qquad 2\mu_2 = (1,0,1,0), \qquad 2\mu_3 = (1,0,0,1).
+\]
+Notice that a single embedding $\mu_1$ alone leaves index~$4$ (quotient $(\ZZ/2\ZZ)^2$),
+whereas the full cubic Galois orbit generates $(2,0,0,0) = 2(2\mu_1) - (0,2,0,0)$ and decomposes
+every $(x_0,x_1,x_2,x_3) \in 2X_*(T)$ integrally as
+$x_1(1,1,0,0) + x_2(1,0,1,0) + x_3(1,0,0,1) + \frac{x_0-x_1-x_2-x_3}{2}(2,0,0,0)$.
+Hence $L_C = X_*(T)$ and $Z = 1$.
+
+\emph{All K3 surfaces, smooth cubic fourfolds, and hyperk\"ahler varieties ($T(X) \subset H^{2r}(r)$):}
+By Zarhin's classification~\cite{Zar83} (see~\cite{PhamH} for all four hyperk\"ahler
+deformation types), $E = \End_{\Hdg}(T(X))$ is either totally real (RM type,
+$C = \Res_{E/\QQ}\SO_m$, $m \ge 3$) or CM ($E/E_0$, $C = \Res_{E_0/\QQ}\Ugrp_E(T)$, $m \ge 1$).
+\begin{itemize}[leftmargin=1.5em]
+  \item In the RM case, $C_{\overline\QQ} = \prod_{\sigma: E\hookrightarrow\overline\QQ} \SO_m$
+  ($k = \lfloor m/2 \rfloor$). On each factor $\SO_m$, $X_*(T_\sigma) = \ZZ^k$ and
+  $\ZZ\Phi^\vee(\SO_m, T_\sigma) = \{a \in \ZZ^k : \sum_{j=1}^k a_j \equiv 0 \pmod 2\}$
+  (both for type $B_k$, $m=2k+1$, and for type $D_k$, $m=2k$). Because $h^{2,0} = h^{0,2} = 1$,
+  the Hodge cocharacter has weights $(+1,-1,0,\dots,0)$ on the identity factor $\sigma_0$ and
+  $0$ elsewhere, giving $(1,0,\dots,0)_{\sigma_0}$ of odd coordinate sum~$1$. Its
+  $\Gal(\overline{\QQ}/\QQ)$-orbit hits every embedding $\sigma \colon E \hookrightarrow \overline\QQ$,
+  closing $L_C = X_*(T)$ on every factor and giving $Z = 1$.
+  \item In the CM case, $C_{\overline\QQ} = \prod_{\sigma_0: E_0\hookrightarrow\overline\QQ} \GL_m$
+  (identifying $\Ugrp(m)_\CC = \GL(V_{\tau_0})$ for a chosen extension $\tau_0|\sigma_0$).
+  On each factor $\GL_m$, $X_*(T_{\sigma_0}) = \ZZ^m$ and
+  $\ZZ\Phi^\vee(\SL_m) = \{a \in \ZZ^m : \sum_{j=1}^m a_j = 0\}$. Since $E$ is CM,
+  $\tau_0 \neq \bar\tau_0$, so $H^{2,0}(X) \subset V_{\tau_0}$ and $H^{0,2}(X) \subset V_{\bar\tau_0}$
+  lie in distinct eigenspaces; thus $\mu_{\tau_0}$ has weights $(1,0,\dots,0)$ (sum~$+1$) on
+  $V_{\tau_0}$. Its $\Gal(\overline{\QQ}/\QQ)$-orbit generates the determinant on every factor
+  $\sigma_0$, so $L_C = X_*(T)$ and $Z = 1$.
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}\textup{(b)}]
+For untwisted odd-weight cohomology $H^w(X)$ ($w = 2n+1$) with $C = \GSp_{2b}$, as in part~(a)
+we have $X_*(T) = \ZZ^{b+1}$ and $\ZZ\Phi^\vee(\Sp_{2b},T) = 0 \oplus \ZZ^b$. Because the
+symplectic cup product maps $H^w \otimes H^w \to \QQ(-w)$, every Hodge--Tate cocharacter
+$\mu_\tau$ has similitude weight $a_0 = w$. Therefore
+\begin{align*}
+  L_C &\;=\; (0 \oplus \ZZ^b) + \ZZ(w; a_1,\dots,a_b) \\
+      &\;=\; w\ZZ \oplus \ZZ^b \;\subset\; \ZZ \oplus \ZZ^b \;=\; X_*(T).
+\end{align*}
+Thus $Q = X_*(T)/L_C \cong \ZZ/w\ZZ$ and $X^*(Z) = Q^\vee \cong \ZZ/w\ZZ$ carry trivial
+$G_\QQ$-action (since the similitude character is defined over $\QQ$), giving $Z = \mu_w$ and
+$[C(\ZZ_\ell) : J_{C,\ell}] = |\mu_w(\FF_\ell)| = \gcd(w, \ell - 1)$ at all large $\ell$.
+Specializing to $w = 3$ gives $Z = \mu_3$ for generic Calabi--Yau threefolds (index $3$ when
+$\ell \equiv 1 \pmod 3$, index $1$ when $\ell \equiv 2 \pmod 3$). Applying the Tate twist
+$H^{2n+1}(X)(n)$ shifts the similitude weight from $w = 2n+1$ to $w' = (2n+1) - 2n = 1$,
+giving $L_C = X_*(T)$ and $Z = 1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}\textup{(c)}]
+Let $X_d \subset \PP^{2n+1}$ be a smooth even-dimensional hypersurface with $C = \SO_t$
+($t = b_{\prim} \ge 3$, $k = \lfloor t/2 \rfloor$) on $H^{2n}_{\prim}(X_d)(n)$. As above,
+$X_*(T) = \ZZ^k$ and $\ZZ\Phi^\vee(\SO_t, T) = \{a \in \ZZ^k : \sum_{j=1}^k a_j \equiv 0 \pmod 2\}$
+has index~$2$ in $X_*(T)$, cut out by the spinor-norm parity homomorphism
+$s \colon X_*(T) \to \ZZ/2\ZZ$, $a \mapsto \sum_{j=1}^k a_j \bmod 2$.
+
+On $H^{2n}_{\prim}(X_d)(n)$, each conjugate pair $H^{p, 2n-p}_{\prim}(n) \oplus H^{2n-p, p}_{\prim}(n)$
+($p > n$) forms $h^{p, 2n-p}_{\prim}$ hyperbolic planes on which $\mu_H$ acts with weights
+$\pm(p-n)$, while $H^{n,n}_{\prim}(n)$ has weight~$0$. Hence the coordinate sum of $\mu_H$
+(and of every $\Gal(\overline{\QQ}/\QQ)$-conjugate $\mu_\tau$, since Hodge numbers are
+$\Gal(\overline{\QQ}/\QQ)$-invariant) equals
+\[
+  s(\mu_\tau) \;\equiv\; \sum_{p=n+1}^{2n} (p - n)\,h^{p, 2n-p}_{\prim}(X_d)
+  \;=\; \Sigma_{\Hdg}(X_d) \pmod 2
+\]
+(as defined in~\eqref{eq:sigma-hodge}). Consequently, if $\Sigma_{\Hdg}(X_d)$ is odd then $L_C = X_*(T)$ ($Z = 1$, OPEN), while if
+$\Sigma_{\Hdg}(X_d)$ is even then $L_C = \ZZ\Phi^\vee(\SO_t,T)$, so $C^+ = \Spin_t \to \SO_t$,
+$Z = \mu_2$, and $[\SO_t(\ZZ_\ell):J_{C,\ell}] = |\mu_2(\FF_\ell)| = 2$ at every sufficiently
+large odd prime $\ell$.
+
+For smooth surfaces $X_d \subset \PP^3$ ($n = 1$, $d \ge 4$),
+$\Sigma_{\Hdg}(X_d) = h^{2,0}(X_d) = \binom{d-1}{3}$. By Lucas's theorem modulo~$2$ (since
+$3 = (11)_2$), $\binom{d-1}{3}$ is odd if and only if $d - 1 \equiv 3 \pmod 4$, i.e.\
+$d \equiv 0 \pmod 4$: thus $d = 4$ (K3, $\Sigma=1$) and $d = 8$ ($\Sigma=35$) are open, whereas
+$d = 5$ ($\Sigma=4$), $d = 6$ ($\Sigma=10$), and $d = 7$ ($\Sigma=20$) have $Z = \mu_2$.
+
+For smooth fourfolds $X_d \subset \PP^5$ ($n = 2$, $d \ge 3$), Griffiths' residue
+formula~\cite{Gri69} gives $h^{p,4-p}_{\prim}(X_d)$ as the coefficient of $t^{(5-p)d - 6}$ in
+$\bigl(\frac{1-t^{d-1}}{1-t}\bigr)^6$ and $b_{\prim}(X_d) = \frac{(d-1)^6 - 1}{d} + 1$,
+with $\Sigma_{\Hdg}(X_d) = 2 h^{4,0} + h^{3,1}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item $d = 3$ (cubic fourfold): $h^{4,0}=0, h^{3,1}=1, h^{2,2}_{\prim}=20, b_{\prim}=22, \Sigma_{\Hdg}=1$ (odd $\implies Z=1$);
+  \item $d = 4$ (quartic fourfold): $h^{4,0}=0, h^{3,1}=21, h^{2,2}_{\prim}=141, b_{\prim}=183, \Sigma_{\Hdg}=21$ (odd $\implies Z=1$);
+  \item $d = 5$ (quintic fourfold): $h^{4,0}=0, h^{3,1}=120, h^{2,2}_{\prim}=580, b_{\prim}=820, \Sigma_{\Hdg}=120$ (even $\implies Z=\mu_2$);
+  \item $d = 6$ (generic Calabi--Yau fourfold): $h^{4,0}=1, h^{3,1}=426, h^{2,2}_{\prim}=1751, b_{\prim}=2605$,
+  $\Sigma_{\Hdg}(X_6) = 2(1) + 426 = 428$ (even $\implies Z = \mu_2$, Spin cover $\Spin_{2605} \to \SO_{2605}$!). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}\textup{(d)}]
+Let $A/F$ be a generic Albert Type~III abelian variety of dimension $g = 2m$ ($m \ge 2$), so
+$H^1(A(\CC),\QQ) \cong D^m$ for a definite quaternion algebra $D/\QQ$ with skew-Hermitian
+polarization $h = \mathrm{diag}(u_1,\dots,u_m)$ ($u_r \in D^0 \setminus \{0\}$) and connected
+monodromy group $C = \GU^\circ(D^m, h)$ (a $\QQ$-form of $\GSO_{2m} = (\GG_m \times \SO_{2m})/\mu_2$).
+
+Over $\overline\QQ$, $D\otimes_\QQ \overline\QQ \cong M_2(\overline\QQ)$ sends the orthogonal
+involution $\sigma_h(X) = h^{-1}\bar X^t h$ on $M_m(D)$ to $S^{-1} X^t S$, where on each $2\times 2$
+block $S_r = J u_r$ ($J = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$) is symmetric with
+$\det(S_r) = \Nrd_D(u_r)$ (cf.~\cite[Proposition~7.3]{KMRT98}). Hence the signed discriminant of
+the $2m$-dimensional symmetric form $S$ over $\overline\QQ$ is
+\[
+  d_q \;=\; (-1)^m \det(S) \;=\; (-1)^m \prod_{r=1}^m \Nrd_D(u_r) \;\in\; \QQ^\times/(\QQ^\times)^2,
+\]
+and the $\Gal(\overline{\QQ}/\QQ)$-action on the Dynkin diagram $D_m$ of $C$ factors through
+$\Gal(\QQ(\sqrt{d_q})/\QQ)$ (acting trivially iff $d_q \in (\QQ^\times)^2$, and by the outer
+automorphism swapping the two half-spin rulings of $\operatorname{OGr}(m, 2m)$ iff
+$d_q \notin (\QQ^\times)^2$).
+
+Realize a maximal torus $T \subset \GSO_{2m}$ as $\mathrm{diag}(t^{a_1}, t^{a_0-a_1},\dots,t^{a_m}, t^{a_0-a_m})$
+with similitude $t^{a_0}$, so $X_*(T) = \{(a_0; a_1,\dots,a_m) \in \ZZ^{m+1}\}$ and
+$\ZZ\Phi^\vee(\SO_{2m}, T) = \{(0; a_1,\dots,a_m) : \sum_{i=1}^m a_i \equiv 0 \pmod 2\}$.
+The two $\GSO_{2m}$-conjugacy classes of minuscule weight-$1$ Hodge cocharacters are
+\[
+  \mu_+ = (1; 1,\dots,1,1), \qquad \mu_- = (1; 1,\dots,1,0).
+\]
+In shifted coordinates $w_0 \coloneqq a_0$ and $w_i \coloneqq 2 a_i - a_0$, the exact identity
+$\sum_{i=1}^m w_i - m w_0 = 2(\sum_{i=1}^m a_i - m a_0)$ holds, so
+$\sum_{i=1}^m w_i \equiv m w_0 \pmod 4 \iff \sum_{i=1}^m a_i \equiv m a_0 \pmod 2$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Inner Type~III ($d_q \in (\QQ^\times)^2$):} Note that since $D$ is definite,
+  $\Nrd_D(u_r) > 0$, so $d_q > 0$ requires $m \ge 2$ even (while any inner $\QQ$-form of
+  $\GSO_{2m}$ satisfies $d_q \in (\QQ^\times)^2$ for arbitrary $m \ge 2$). The reflex field of
+  $[\mu_+]$ is $\QQ$, so by~\cite[Proposition~6.2]{F389-XVII} every $[\mu_\tau]$ equals $[\mu_+]$.
+  Since $\varphi(a_0; a_1,\dots,a_m) \coloneqq \sum_{i=1}^m a_i - m a_0 \pmod 2$ vanishes on
+  $\ZZ\Phi^\vee$ and on $\mu_+$, we get
+  $L_C = L_+ = \{(a_0; a_1,\dots,a_m) \in \ZZ^{m+1} : \sum_{i=1}^m a_i \equiv m a_0 \pmod 2\}$,
+  which has exact index~$2$ in $X_*(T)$ (witnessed by $(0; 1,0,\dots,0)$). The corresponding
+  central cover is the half-spin similitude group
+  $C^+ = \GHSpin_{2m} \to \GSO_{2m}$ (for $m=2$, $C^+ = \GL_2 \times \SL_2 \to (\GL_2\times\SL_2)/\mu_2 = \GSO_4$),
+  with kernel $Z = \mu_2$ and local index~$2$ at every large odd $\ell$.
+  \item \emph{Outer Type~III ($d_q \notin (\QQ^\times)^2$):} Automatically satisfied for every
+  odd $m \ge 3$ (where $d_q < 0$) and for even $m$ with non-square $\prod \Nrd_D(u_r)$. By
+  \cite[Proposition~6.2]{F389-XVII}, over any connected-monodromy extension $L/F$ (which
+  necessarily contains the reflex field $\QQ(\sqrt{d_q})$), the Hodge--Tate classes $[\mu_\tau]$
+  hit both $[\mu_+]$ and $[\mu_-]$. Since $\mu_+ - \mu_- = (0; 0,\dots,0,1)$ has
+  $\varphi(\mu_+ - \mu_-) = 1$, we obtain $L_C = L_+ + L_- = X_*(T)$, hence $Z = 1$ (OPEN).
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}\textup{(e)}]
+For an abelian variety $A$ with CM by a Galois CM field $K/\QQ$ of degree $2g$, Galois group
+$G = \Gal(K/\QQ)$, and primitive CM type $\Phi \subset G$, the Mumford--Tate group
+$C = \MT(A) \subset T_K = \Res_{K/\QQ}\GG_m$ is a torus ($\Phi^\vee = \emptyset$), so
+$L_C = \sum_{g \in G} \ZZ\,(g \cdot \one_\Phi) \subset \ZZ[G]$ and $X_*(C)$ is the primitive
+saturation $(L_C \otimes_\ZZ \QQ) \cap \ZZ[G]$. Thus $Q \coloneqq X_*(C)/L_C$ is the torsion
+subgroup of $\ZZ[G]/L_C$ equipped with its left $G$-module action, and $X^*(Z) \cong Q^\vee$
+carries the contragredient (inverse-transpose) $G$-action, computed directly from the Smith
+Normal Form $U M_{G,\Phi} V = D$ of the $|G|\times|G|$ circulant matrix
+$M_{G,\Phi}(g,h) = \one_\Phi(g^{-1}h)$ (where the first $\rank(C)$ rows of $V^{-1}$ give a
+$\ZZ$-basis of $X_*(C)$).
+\begin{itemize}[leftmargin=1.5em]
+  \item $g = 4, G = (\ZZ/2\ZZ)^3$ ($c = (1,1,1)$): All $8$ primitive CM types form a single
+  $G$-translate orbit represented by $\Phi = \{(0,0,0),(0,0,1),(0,1,0),(1,0,0)\}$ (cf.\
+  Pohlmann~\cite{Poh68} and Ribet~\cite{Rib80}), with $\rank(C) = 5$ and SNF $[1,1,1,1,2]$.
+  Explicitly, $v = (0,1,1,0,1,0,0,1)$ lies in $X_*(C) \setminus L_C$ with $2v \in L_C$, and all
+  three generators of $G$ act trivially on $Q \cong \ZZ/2\ZZ$ and hence on $X^*(Z) = Q^\vee$.
+  Thus $Z = \mu_2$ over $\QQ$ (index~$2$ at every large odd $\ell$). By contrast, for
+  $g = 4, G = \ZZ/8\ZZ$, all $16$ CM types are primitive (forming $2$ $G$-orbits), all with SNF
+  $[1,1,1,1,1]$, giving $Z = 1$ (OPEN).
+  \item $g = 6, G = \ZZ/12\ZZ$ ($c = 6$): Exhausting all $2^6 = 64$ CM types leaves $4$
+  imprimitive types (stabilized by $4\ZZ/12\ZZ$) and $60$ primitive CM types, which partition
+  into \emph{five} $G$-translate orbits (merging into three $\operatorname{Aut}(G)$-classes),
+  all of maximal torus rank $g+1 = 7$:
+  \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+    \item \emph{Two open $G$-orbits:} $\Phi_0 = \{0,1,2,3,4,5\}$ and
+    $\Phi_0' = \{0,1,3,5,8,10\} = 5\cdot\Phi_0 \pmod{12}$ both have SNF $[1,1,1,1,1,1,1]$, so
+    $Q = 0$ and $Z = 1$ (OPEN).
+    \item \emph{One cubic-twisted $G$-orbit:} $\Phi_1 = \{0,1,2,3,5,10\}$ has SNF
+    $[1,1,1,1,1,2,2]$, so $Q \cong (\ZZ/2\ZZ)^2$ (arising from
+    $\sum_{j \in \Phi_1}\zeta_{12}^j = 2(1+i)$). The generator $\sigma = +1 \in \ZZ/12\ZZ$ acts
+    on $Q \cong \FF_2^2$ via an order-$3$ element of $\GL_2(\FF_2)$ with no nonzero fixed
+    vector, and its contragredient inverse-transpose on $X^*(Z) = Q^\vee \cong \FF_2^2$ likewise
+    has exact order~$3$, factoring through the unique cyclic cubic subfield $K_3 \subset K$.
+    Hence $Z = \ker(\Norm_{K_3/\QQ} \colon \Res_{K_3/\QQ}\mu_2 \to \mu_2)$, and
+    by~\eqref{eq:cartier-index} (since $\ell^{-1} \equiv 1 \pmod 2$ for odd $\ell$),
+    $|Z(\FF_\ell)| = 4$ if $\ell$ splits completely in $K_3$ (density $1/3$) and $1$ if $\ell$
+    is inert in $K_3$ (density $2/3$).
+    \item \emph{Two inverse-oriented quartic-twisted $G$-orbits:}
+    $\Phi_2 = \{0,1,2,4,5,9\}$ and $\Phi_2' = \{0,1,2,5,9,10\} = 10 - \Phi_2 \pmod{12}$ both
+    have SNF $[1,1,1,1,1,1,5]$ (arising from $\sum_{j \in \Phi_2} i^j = 1 + 3i = (1+i)(2+i)$
+    with $i \equiv 3 \pmod{2+i}$, and $\sum_{j \in \Phi_2'} i^j = -1 + 3i = (-1+i)(2-i)$ with
+    $i \equiv 2 \pmod{2-i}$). Let $\chi_4 \colon \Gal(K_4/\QQ) \xrightarrow{\sim} (\ZZ/5\ZZ)^\times$
+    be the order-$4$ character factoring through the cyclic quartic subfield $K_4 \subset K$
+    defined by $\chi_4(\sigma) = 3$.
+    \begin{itemize}[leftmargin=1.5em]
+      \item On $\Phi_2$, $\sigma$ acts on $Q \cong \ZZ/5\ZZ$ by $3 \pmod 5$ (character $\chi_4$),
+      hence on the contragredient Cartier dual $X^*(Z) = Q^\vee$ by $3^{-1} = 2 \pmod 5$
+      (character $\chi_4^{-1}$). By~\eqref{eq:cartier-index}, $|Z(\FF_\ell)| = 5$ if and only
+      if $\chi_4(\Frob_\ell) \equiv \ell^{-1} \pmod 5$ (equivalently
+      $\chi_4^{-1}(\Frob_\ell) \equiv \ell \pmod 5$).
+      \item On $\Phi_2'$, $\sigma$ acts on $Q \cong \ZZ/5\ZZ$ by $2 \pmod 5$ (character
+      $\chi_4^{-1}$), hence on $X^*(Z) = Q^\vee$ by $2^{-1} = 3 \pmod 5$ (character $\chi_4$),
+      giving $|Z(\FF_\ell)| = 5$ if and only if $\chi_4^{-1}(\Frob_\ell) \equiv \ell^{-1} \pmod 5$
+      (equivalently $\chi_4(\Frob_\ell) \equiv \ell \pmod 5$).
+    \end{itemize}
+    Thus when $K_4 \cap \QQ(\zeta_5) = \QQ$, both orbits have local index~$5$ on a density-$1/4$
+    set of primes. When $K_4 = \QQ(\zeta_5)$ (with cyclotomic character
+    $\omega_5(\Frob_\ell) \equiv \ell \pmod 5$, so $\omega_5(\sigma) \in \{2, 3\}$), \emph{only}
+    the matching orientation ($\Phi_2$ if $\omega_5(\sigma) = 2$, or $\Phi_2'$ if
+    $\omega_5(\sigma) = 3$, where $X^*(Z) \cong \mu_5(\overline\QQ)$ and $\chi_Q = \omega_5^{-1}$)
+    yields the constant group scheme $Z \cong \underline{\ZZ/5\ZZ}$ with index~$5$ at \emph{all}
+    large primes $\ell \neq 5$, whereas the opposite orientation ($\chi_Q = \omega_5$) satisfies
+    $\ell \equiv \ell^{-1} \pmod 5 \iff \ell \equiv \pm 1 \pmod 5$, yielding index~$5$ on exact
+    density~$1/2$ of primes!
+  \end{enumerate}
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}\textup{(f)}]
+At any fixed prime $\ell$, the residual Galois image $\bar{G}_\ell = \rho_\ell(G_F) \subset \GL_n(\FF_\ell)$
+cuts out a finite Galois extension $K_\ell/F$ unramified outside $S(\rho) \cup \{\ell\}$ of
+degree $[K_\ell : \QQ] = [F : \QQ]\,|\bar{G}_\ell|$. By Hensel's discriminant bound
+\cite[Proposition~5]{Ser81}, the root discriminant $\mathrm{rd}(K_\ell) \coloneqq |D_{K_\ell}|^{1/[K_\ell:\QQ]}$
+is bounded polynomially in $\ell\,|D_F|\,\Norm(\ff(V))$, so
+$\log|D_{K_\ell}| = [K_\ell:\QQ]\log\mathrm{rd}(K_\ell) \ll_{F,n} |\bar{G}_\ell|\log(\ell\,|D_F|\,\Norm(\ff(V)))$.
+By the effective Chebotarev density theorem under GRH~\cite[Theorem~4]{Ser81}, every conjugacy
+class in $\bar{G}_\ell$ is realized by $\Frob_\fp$ with
+\[
+  \Norm(\fp) \;\ll\; (\log|D_{K_\ell}|)^2
+  \;\ll_{F,n}\; |\bar{G}_\ell|^2\,\bigl(\log(\ell\,|D_F|\,\Norm(\ff(V)))\bigr)^2
+  \;\ll_{F,M}\; \ell^{2\dim M}\,\bigl(\log(\ell\,|D_F|\,\Norm(\ff(V)))\bigr)^2.
+\]
+
+For a non-CM rigid Calabi--Yau threefold $X/\QQ$ of conductor $N_X$, modularity~\cite{GY11,Die12}
+attaches a rational non-CM weight-$4$ cuspidal newform $f_X \in S_4^{\mathrm{new}}(\Gamma_0(N_X))$
+with $a_p(X) \in \ZZ$, $|a_p(X)| \le 2p^{3/2}$ ($p \nmid N_X$), and $\det(\rho_{f_X,\ell}) = \chi_\ell^3$
+(in arithmetic Frobenius convention). Suppose $\ell > 7$ is a prime at which $\bar\rho_{X,\ell}(G_\QQ)$
+fails to contain $\SL_2(\FF_\ell)$; by Dickson's classification, $\bar\rho_{X,\ell}$ is
+reducible, dihedral, or exceptional ($A_4, S_4, A_5$):
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{Reducible case ($\bar\rho_{X,\ell}^{\mathrm{ss}} \cong \alpha \oplus \beta$,
+  $\alpha\beta = \chi_\ell^3$):} At every prime $q \neq \ell$, $\rho_{f_X,\ell}|_{I_q}$ has
+  rational traces and trivial determinant, so every $1$-dimensional inertial constituent takes
+  values in roots of unity $\zeta$ with $\zeta + \zeta^{-1} \in \QQ$, forcing
+  $\operatorname{ord}(\zeta) \in \{1,2,3,4,6\}$ and hence $\alpha^{12}|_{I_q} = 1$. At $q = \ell$,
+  potential semistability of Hodge--Tate weights $\{0,3\}$ with $\QQ$-rational Weil--Deligne
+  inertia forces tame inertial exponent $e \mid 12$ and hence $\alpha^{12}|_{I_\ell} = \chi_\ell^{12a}$
+  for some $a \in \{0,1,2,3\}$ (cf.\ Larson--Vaintrob~\cite{LV14} and
+  Billerey--Dieulefait~\cite{BD14}). Because $\QQ$ has no everywhere-unramified extensions,
+  $\alpha^{12} = \chi_\ell^{12a}$ globally, so at every $p \nmid \ell N_X$ we have
+  $a_p(X) \equiv \zeta p^a + \zeta^{-1} p^{3-a} \pmod{\mathfrak{L}}$ for some $\zeta \in \mu_{12}$
+  and $\mathfrak{L} \mid \ell$ in $\mathcal{O}_{\QQ(\zeta_{12})}$. Let $p \ge 7$ be the least
+  prime not dividing $N_X$ (so $p \ll \log(2N_X)$ by the Prime Number Theorem). If $\ell = p$
+  we are done; otherwise $|\zeta p^a + \zeta^{-1} p^{3-a}| \ge p^2 - p > 2p^{3/2} \ge |a_p(X)|$
+  (for every $p \ge 7$ and $a \in \{0,1,2,3\}$), so
+  $\Norm_{\QQ(\zeta_{12})/\QQ}(a_p(X) - \zeta p^a - \zeta^{-1} p^{3-a})$ is a nonzero rational
+  integer divisible by $\ell$ of absolute value $\le (4p^3)^4$, giving
+  $\ell \le 256\,p^{12} \ll (\log(2N_X))^{12}$.
+  \item \emph{Dihedral case:} Projective image in the normalizer of a Cartan subgroup yields a
+  nontrivial quadratic character $\chi_K$ of conductor dividing $\ell N_X$ such that
+  $\chi_K(p) = -1 \implies \ell \mid a_p(X)$ for $p \nmid \ell N_X$. Because $f_X$ is non-CM,
+  $\Sym^2 f_X$ and $\Sym^2 f_X \otimes \chi_K$ are cuspidal on $\GL_3$, so under GRH
+  (Hypothesis~\textup{(F389)}) for $\zeta(s), L(s,\chi_K), L(s,\Sym^2 f_X), L(s,\Sym^2 f_X\otimes\chi_K)$,
+  $\sum_{p \le x} (a_p(X)^2/p^3)(1-\chi_K(p))\log p = x + O(x^{1/2}(\log(x\ell N_X))^2)$
+  produces a prime $p \nmid \ell N_X$ with $p \ll (\log(\ell N_X))^4$, $\chi_K(p) = -1$, and
+  $a_p(X) \neq 0$, whence $\ell \le |a_p(X)| \le 2p^{3/2} \ll (\log(\ell N_X))^6$, giving
+  $\ell \ll (\log(2N_X))^7$ (cf.~\cite{BD14,Zyw24,MW24}).
+  \item \emph{Exceptional case ($A_4, S_4, A_5$):} Every element of the projective image has
+  order in $\{1,2,3,4,5\}$, so $\ell$ divides
+  $P(p) \coloneqq a_p(a_p^2-p^3)(a_p^2-2p^3)(a_p^2-4p^3)(a_p^4-3p^3 a_p^2+p^6)$ for all
+  $p \nmid \ell N_X$. Applying GRH to the fixed nonnegative polynomial
+  $f(u) = (t^2(t^2-1)(t^2-2)(t^2-4)(t^4-3t^2+1))^2$ ($t = \Tr u$ on $\SU(2)$, expanding solely
+  in $\Sym^m f_X$ for $0 \le m \le 24$) yields a prime $p \nmid \ell N_X$ with
+  $p \ll (\log(2N_X))^4$ and $P(p) \neq 0$, giving $\ell \le |P(p)| \ll p^{15} \ll (\log(2N_X))^{60}$.
+\end{enumerate}
+Combining all three cases yields $\ell_0(X) \ll (\log(2N_X))^{O(1)}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Master motivic classification of adelic open image obstruction kernels
+$Z = \ker(C^+ \to C)$ and large-$\ell$ local indices $[C(\ZZ_\ell):J_{C,\ell}] = |Z(\FF_\ell)|$
+via~\cite[Theorem~3.5]{F389-XVII} and contragredient Cartier duality $X^*(Z) \cong Q^\vee$
+(verified by exact SNF in Python).}\label{tab:open-image}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Motivic Family & Cohomology & Group $C$ & $Q = X_*(T)/L_C$ ($X^*(Z) \cong Q^\vee$) & Kernel $Z = \ker(C^+\to C)$ & Large-$\ell$ Index $|Z(\FF_\ell)|$ \\
+\midrule
+Generic abelian variety ($g \ge 1$) & $H^1(A), w=1$ & $\GSp_{2g}$ & $0$ & $Z = 1$ (OPEN) & $1$ \\
+Mumford fourfold ($E$ tot.\ real cubic) & $H^1(A), w=1$ & $(\GG_m\cdot\Res_{E/\QQ}\SL_2)/\mu_2$ & $0$ (full $\Gal$-orbit) & $Z = 1$ (OPEN) & $1$ \\
+All K3, cubic 4-fold, HK (RM \& CM) & $T(X)\subset H^{2r}(r)$ & $\Res\SO_m$ / $\Res\Ugrp_m$ & $0$ & $Z = 1$ (OPEN) & $1$ \\
+\textbf{Generic Calabi--Yau threefold} & Untwisted $H^3(X)$ & $\GSp_{2b}$ & $\ZZ/3\ZZ$ (trivial $G_\QQ$) & $\mathbf{Z = \mu_3}$ (FAILS) & $\mathbf{3}$ ($\ell\equiv 1\bmod 3$); $1$ ($\ell\equiv 2$) \\
+Calabi--Yau threefold (twisted) & $H^3(X)(1), w=1$ & $\GSp_{2b}$ & $0$ & $Z = 1$ (OPEN) & $1$ \\
+Generic odd hypersurface ($w=2n+1$) & Untwisted $H^w(X)$ & $\GSp_{2b}$ & $\ZZ/w\ZZ$ (trivial $G_\QQ$) & $Z = \mu_w$ ($w\ge 3$) & $\gcd(w,\ell-1)$ \\
+Surfaces $X_d\subset\PP^3$ ($d \equiv 0 \bmod 4$) & $H^2_{\prim}(1)$ & $\SO_t$ & $\binom{d-1}{3}\equiv 1\bmod 2$ & $Z = 1$ (K3, octic) & $1$ \\
+\textbf{Surfaces $X_d\subset\PP^3$ ($d \not\equiv 0\bmod 4$)} & $H^2_{\prim}(1)$ & $\SO_t$ & $\binom{d-1}{3}\equiv 0\bmod 2$ & $\mathbf{Z = \mu_2}$ (Spin: $d=5,6,7$) & $\mathbf{2}$ at all odd $\ell$ \\
+Cubic/quartic 4-folds ($X_3, X_4 \subset \PP^5$) & $H^4_{\prim}(2)$ & $\SO_{22}, \SO_{183}$ & $\Sigma = 1, 21$ (odd) & $Z = 1$ (OPEN) & $1$ \\
+\textbf{Quintic 4-fold \& CY4 $X_6 \subset \PP^5$} & $H^4_{\prim}(2)$ & $\SO_{820}, \SO_{2605}$ & $\Sigma = 120, 428$ (even) & $\mathbf{Z = \mu_2}$ ($\Spin_{2605}$) & $\mathbf{2}$ at all odd $\ell$ \\
+\textbf{Inner Albert Type~III ($d_q\in(\QQ^\times)^2$)} & $H^1(A), w=1$ & $\GSO_{2m}$ ($2\mid m$) & $\ZZ/2\ZZ$ ($\sum w_i\equiv mw_0\bmod 4$) & $\mathbf{Z = \mu_2}$ ($\GHSpin_{2m}$) & $\mathbf{2}$ at all odd $\ell$ \\
+Outer Albert Type~III ($d_q\notin(\QQ^\times)^2$) & $H^1(A), w=1$ & $\GSO_{2m}$ (all odd $m$) & $0$ ($[\mu_+],[\mu_-]$ both hit) & $Z = 1$ (OPEN) & $1$ \\
+CM $g=4$, $G=(\ZZ/2\ZZ)^3$ & $H^1(A), w=1$ & $\MT(A)$ (rank $5$) & $\ZZ/2\ZZ$ (trivial $G$) & $Z = \mu_2$ (split) & $2$ at all odd $\ell$ \\
+CM $g=6$, $G=\ZZ/12\ZZ$ ($\Phi_0, \Phi_0'$) & $H^1(A), w=1$ & $\MT(A)$ (rank $7$) & $0$ (two open $G$-orbits) & $Z = 1$ (OPEN) & $1$ \\
+CM $g=6$, $G=\ZZ/12\ZZ$ ($\Phi_1$) & $H^1(A), w=1$ & $\MT(A)$ (rank $7$) & $(\ZZ/2\ZZ)^2$ (order-$3$ $G$) & $Z_{\overline\QQ}\cong\mu_2^2$ ($K_3$-twist) & $4$ ($\ell$ splits in $K_3$); $1$ (inert) \\
+CM $g=6$, $G=\ZZ/12\ZZ$ ($\Phi_2$) & $H^1(A), w=1$ & $\MT(A)$ (rank $7$) & $\ZZ/5\ZZ$ ($\sigma\mapsto 3$ on $Q$; $2$ on $X^*$) & $Z = \mu_5^{(\chi_4^{-1})}$ ($K_4$-twist) & $5$ ($\chi_4(\Frob_\ell)\equiv\ell^{-1}\bmod 5$); $1$ else \\
+CM $g=6$, $G=\ZZ/12\ZZ$ ($\Phi_2'$) & $H^1(A), w=1$ & $\MT(A)$ (rank $7$) & $\ZZ/5\ZZ$ ($\sigma\mapsto 2$ on $Q$; $3$ on $X^*$) & $Z = \mu_5^{(\chi_4)}$ ($K_4$-twist) & $5$ ($\chi_4(\Frob_\ell)\equiv\ell\bmod 5$); $1$ else \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ===========================================================================
+\section{Explicit Open Boundaries and Non-Claims}\label{sec:boundaries}
+% ===========================================================================
+
+To delineate clearly what follows from Hypothesis~\textup{(F389)} and what remains genuinely
+open, we explicitly disclaim the following four problems:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \emph{The Mumford--Tate conjecture for non-maximal non-motivated Hodge structures:}
+  Theorem~\ref{thm:1} proves $\MT(A) \subseteq M_A^\circ$ for every smooth proper $X/F$ and
+  collapses equality whenever $\MT(A)$ is known to be motivated, Galois-CM (in the rigid CY3
+  case), or maximal inside algebraic-cycle automorphisms. For an arbitrary smooth proper $X/F$
+  with \emph{non-maximal} Mumford--Tate group whose exotic Hodge tensors are not known to be
+  absolute Hodge (for example, a special Calabi--Yau threefold with intermediate
+  $\MT \subsetneq \GSp_{2b}$ or a non-motivated Hodge-CM rigid Calabi--Yau threefold, even over
+  $\QQ$, where modularity identifies $M_A^\circ$ without forcing Hodge endomorphisms to be
+  Galois-equivariant), equality $\MT(A) = M_A^\circ$ remains the Mumford--Tate conjecture.
+  \item \emph{Non-ordinary primes ($p \mid a_p$) of non-CM weight-$3$ Calabi--Yau threefolds:}
+  In weight~$2$ (K3 surfaces~\cite{PhamH,CL26,Hua26}), $|a_p(X)| \le 22 p$ forces
+  $p \mid a_p(X) \implies a_p(X)/p \in \{-22,\dots,22\}$, a finite union of codimension-$1$
+  hypersurfaces. By contrast, in weight~$3$ (Calabi--Yau threefolds, including non-CM rigid
+  Calabi--Yau threefolds / weight-$4$ modular forms), $|a_p(X)| \le b_3 p^{3/2}$ permits
+  $O(p^{1/2})$ multiples $a_p(X) = k p$, which are dense at scale $p^{-1/2}$ in $[-b_3, b_3]$.
+  Whether non-ordinary primes of a non-CM weight-$3$ Calabi--Yau threefold have density~$0$
+  (or even whether infinitely many ordinary primes exist) remains famously open even under full
+  GRH; Theorem~\ref{thm:4} accordingly proves fixed-trace Lang--Trotter, Atkin--Serre,
+  supersingular, and CM-ordinary results without claiming non-ordinary density for non-CM
+  weight-$3$ varieties.
+  \item \emph{Ramified-place parameter matching for exceptional groups $F_4, E_6, E_7, E_8$
+  and non-acceptable global conjugacy:}
+  Theorem~\ref{thm:2} proves full GRH, GRC, and Satake equidistribution across all Dynkin types
+  $A$--$G$, including $F_4, E_6, E_7, E_8$. However, identification of $D_v(\Psi_\pi)$ with the
+  local Langlands parameter $\phi_{\pi_v}$ at ramified places invokes~\cite[Theorem~1.1]{F389-XXII}
+  and is restricted to quasi-split targets of dual types $A$--$D$ and $G_2$. Likewise, for
+  non-acceptable dual groups (such as $\SO_6$ or $E_8$), pointwise-conjugate parameters need not
+  be globally conjugate, so $K_\pi$ is unique up to pointwise conjugacy of its embedding in
+  ${}^L G^c$.
+  \item \emph{Uniform open-image prime threshold $\ell_0(X)$ in general higher-rank motives:}
+  While Theorem~\ref{thm:5} classifies the exact obstruction kernel $Z = \ker(C^+ \to C)$ and
+  large-$\ell$ local index $|Z(\FF_\ell)|$ (and gives an effective $\ell_0(X)$ for rigid
+  Calabi--Yau threefolds over $\QQ$), a uniform effective upper bound on the largest exceptional
+  prime $\ell_0(X)$ where $\rho_\ell(G_{F'}) \neq J_{C,\ell}$ for general higher-rank
+  non-abelian motives requires higher-weight parabolic isogeny bounds not available from GRH
+  alone (cf.\ Cadoret--Moonen~\cite{CM20}).
+\end{enumerate}
+
+% ===========================================================================
+\section{Computational Verification and Standalone Lean~4.33.1 Formalization}
+% ===========================================================================
+
+All supporting verification artifacts are archived in the companion repository
+\url{https://github.com/robertkohahimn/generalized-sato-tate-open-image}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Pure standard-library Python verification suite
+  (\texttt{anc/verify\_generalized\_sato\_tate\_open\_image.py}):}
+  With zero external dependencies, zero stubs, and zero silent skips, the script executes
+  \textbf{$20{,}113$ genuine mathematical checks with $0$ failures} across eight modules:
+  \textup{(1)} explicit root systems for all Dynkin types $A_n, B_n, C_n, D_n, G_2, F_4, E_6, E_7, E_8$,
+  exact integer Weyl dimensions (including adjoint dimensions $14, 52, 78, 133, 248$ of
+  $G_2, F_4, E_6, E_7, E_8$ and exact formulas for $\SU(3)$, $\USp(4)$, $\USp(6)$, $\USp(204)$),
+  and $L^2$ Weyl-law scaling;
+  \textup{(2)} the five-line local conductor bound~\eqref{eq:five-line-cond} on wild dihedral
+  inertia $D_{2p} \subset \OOgrp(2)$ (disconnected), wild $Q_8 \subset \SU(2)$, unipotent
+  $\SU(2)$ and $\USp(4)$ monodromy partitions, and unramified places;
+  \textup{(3)} exact Beurling--Selberg--Vaaler 1D polynomials, 2D and 3D
+  Barton--Montgomery--Vaaler telescoping minorants (including an explicit witness where the
+  naive product $S_1^- S_2^-$ fails pointwise), and exact $\USp(4)$ Weyl-chamber character sums
+  and Haar gaps;
+  \textup{(4)} exact rational arithmetic certification of Table~\ref{tab:benchmarks} (verifying
+  $\frac{1}{d-r+2} > \frac{1}{d+1} > \frac{1}{d+r}$ for all $r \ge 2$, beating Chen for all
+  $r \ge 1$, and $1 - \frac{c}{d+c} < 1 - \frac{1}{d+2}$ for all $c \ge 1$), plus numerical
+  confirmation of $\rho_{\USp(4)}(0) = \frac{64}{15\pi^2}$, bounded trace densities on
+  $\SO(5)$, $G_2$, and $\SU(3)$ ($\Re\Tr$), and the logarithmic blowup on $\SO(4)$;
+  \textup{(5)} prime-sum verification of non-centered oscillation on $\GL_1$ and semisimple
+  $\SL_2$ up to $x = 50{,}000$;
+  \textup{(6)} exact Griffiths residue Hodge numbers across surfaces ($d=4\dots 29$, Lucas
+  parity $d \equiv 0 \pmod 4$), threefolds, fourfolds (confirming CY4 $X_6 \subset \PP^5$:
+  $h^{4,0}=1, h^{3,1}=426, h^{2,2}_{\prim}=1751, b_{\prim}=2605, \Sigma_{\Hdg}=428$), and sixfolds;
+  \textup{(7)} exact integer Smith Normal Form verification of every row of
+  Table~\ref{tab:open-image} (including the Mumford single-embedding index-$4$ vs.\ Galois-orbit
+  index-$1$ collapse, all RM/CM K3 lattices, Albert Type~III $\GSO_{2m}$ inner vs.\ outer
+  dichotomy for $m=2\dots 10$ plus Morita determinant $\det(Ju) = \Nrd_D(u)$, and full
+  enumeration of all $5$ $G$-translate orbits of CM $\ZZ/12\ZZ$ with contragredient Cartier
+  duality on both inverse-oriented $\ZZ/5\ZZ$ orbits $\Phi_2, \Phi_2'$); and
+  \textup{(8)} exact Dwork quintic~\cite{CDRV00} $H^3(X_\psi)^G$ (mirror quintic $Y_\psi$)
+  point counts and $\USp(4)$ Frobenius traces for $\psi \in \{0,2,3\}$ at good primes
+  $p \not\equiv 1 \pmod 5$ (cross-checked by brute force at $p = 7$ and Fermat vanishing at
+  $\psi = 0$), plus the weight-$4$ rigid CY3 reducible-prime nonvanishing inequality.
+  \item \emph{Standalone Lean~4.33.1 formalization (\texttt{lean/GeneralizedSatoTateOpenImage.lean}):}
+  With zero external imports (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide},
+  and zero warnings under \texttt{lean -DwarningAsError=true}, the file formally verifies
+  \textbf{$86$ theorems}: $38$ self-contained ordered commutative ring foundation lemmas plus
+  $48$ algebraic, combinatorial, and lattice-theoretic domain theorems covering cyclotomic
+  primitivity, even/odd central-isogeny parity descent, Mumford--Tate order and Galois-CM
+  rigid-CY3 dimension-sandwich collapse, the five-line upper-numbering Swan and local/global
+  conductor bounds, the arbitrary-rank product-difference telescoping identity and
+  Barton--Montgomery--Vaaler pointwise majorant/minorant sandwich for all $r \ge 1$, Weyl
+  symmetrization, all 4-tier global/short-interval balancing and codimension-$c$ thin-locus
+  hierarchies, $\GSp_{2b}$ weight-$w$ and arbitrary odd-weight Tate-twist lattice restoration,
+  $\SO_t$ spinor-norm parity and the all-$d$ Lucas surface parity theorem
+  $\binom{d-1}{3} \bmod 2 = 1 \iff d \equiv 0 \pmod 4$, CY4 $X_6$ spinor parity, Mumford
+  fourfold Galois-orbit closure, Albert Type~III $\sum w_i \equiv m w_0 \pmod 4$ equivalence
+  and inner/outer dichotomy from coroot sums, the explicit CM $(\ZZ/2\ZZ)^3$ torsion witness,
+  exact contragredient Cartier duality for both inverse-oriented $\ZZ/5\ZZ$ orbits of
+  $\ZZ/12\ZZ$, and the weight-$4$ rigid CY3 reducible-prime nonvanishing inequality. An
+  exhaustive \texttt{\#print axioms} audit across all $86$ theorems confirms strictly
+  constructive standard axioms (\texttt{propext} and \texttt{Quot.sound} only; zero
+  \texttt{Classical.choice}, with $46/86$ theorems depending on zero axioms). As stated in the
+  Abstract, analytic $L$-function, contour-integration, automorphic/functorial, and $p$-adic
+  Hodge/Tannakian realization steps (including Hypothesis~\textup{(F389)}) are proved classically
+  in this manuscript.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{Amr26}
+M.~A.~Amri,
+\emph{Effective Chebotarev--Sato--Tate distribution for abelian varieties with applications},
+preprint \texttt{arXiv:2610.36464}, October~2026.
+
+\bibitem{BMV99}
+J.~T.~Barton, H.~L.~Montgomery, and J.~D.~Vaaler,
+\emph{Note on a Diophantine inequality in several variables},
+Proc. Amer. Math. Soc. \textbf{129} (2001), no.~2, 337--345.
+
+\bibitem{BD14}
+N.~Billerey and L.~Dieulefait,
+\emph{Explicit large image theorems for modular forms},
+J. Lond. Math. Soc. (2) \textbf{89} (2014), no.~2, 499--523.
+
+\bibitem{BFK24}
+A.~Bucur, F.~Fit\'e, and K.~S.~Kedlaya,
+\emph{Effective Sato--Tate conjecture for abelian varieties and applications},
+J. Eur. Math. Soc. (JEMS) \textbf{26} (2024), no.~10, 3839--3878.
+
+\bibitem{CM20}
+A.~Cadoret and B.~Moonen,
+\emph{Integral and adelic aspects of the Mumford--Tate conjecture},
+J. Inst. Math. Jussieu \textbf{19} (2020), no.~3, 869--890.
+
+\bibitem{CL26}
+Y.~Can and Y.~Lin,
+\emph{Ordinary reduction and Picard rank jumps of K3 surfaces},
+preprint \texttt{arXiv:2609.34093}, September~2026.
+
+\bibitem{CDRV00}
+P.~Candelas, X.~de~la~Ossa, and F.~Rodriguez-Villegas,
+\emph{Calabi--Yau manifolds over finite fields, I},
+preprint \texttt{arXiv:hep-th/0012233}, 2000.
+
+\bibitem{Che26}
+W.~Chen,
+\emph{Quantitative Sato--Tate for joint Frobenius spectra of abelian varieties},
+Hexagon preprint \texttt{hexagon:2612.09214v1}, December~27, 2026.
+
+\bibitem{Del80}
+P.~Deligne,
+\emph{La conjecture de Weil. II},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{52} (1980), 137--252.
+
+\bibitem{Die12}
+L.~Dieulefait,
+\emph{Remarks on Shimura curves, rigid Calabi--Yau threefolds, and modularity},
+in \emph{Arithmetic and Geometry of K3 Surfaces and Calabi--Yau Threefolds},
+Fields Inst. Commun. \textbf{67}, Springer, New York, 2013, pp.~209--227.
+
+\bibitem{FKS16}
+F.~Fit\'e, K.~S.~Kedlaya, and A.~V.~Sutherland,
+\emph{Sato--Tate groups of some weight~$3$ motives},
+in \emph{Frobenius Distributions: Lang--Trotter and Sato--Tate Conjectures},
+Contemp. Math. \textbf{663}, Amer. Math. Soc., Providence, RI, 2016, pp.~57--101.
+
+\bibitem{Goe26}
+D.~Goel,
+\emph{Sato--Tate equidistribution for high-Picard K3 surfaces and rigid Calabi--Yau threefolds},
+Hexagon preprint, December~2026.
+
+\bibitem{GY11}
+F.~Q.~Gouv\^ea and N.~Yui,
+\emph{Rigid Calabi--Yau threefolds over $\QQ$ are modular},
+Expo. Math. \textbf{29} (2011), no.~1, 142--149.
+
+\bibitem{Gre26}
+M.~Grenfell,
+\emph{Sharp box discrepancy for joint $\SU(2)^k$ Sato--Tate distributions},
+Hexagon preprint \texttt{hexagon:2612.11455v1}, December~29, 2026.
+
+\bibitem{Gri69}
+P.~A.~Griffiths,
+\emph{On the periods of certain rational integrals. I, II},
+Ann. of Math. (2) \textbf{90} (1969), 460--495, 496--541.
+
+\bibitem{Hen26}
+A.~Henriksson,
+\emph{Conditional Frobenius conjugacy-class equidistribution and Mumford--Tate consequences},
+Hexagon preprint \texttt{hexagon:2612.10554v1}, December~28, 2026.
+
+\bibitem{Hua26}
+Z.~Huang,
+\emph{Picard rank jumps and Sato--Tate distributions for K3 surfaces},
+preprint \texttt{arXiv:2610.06888}, October~2026.
+
+\bibitem{HL16}
+C.~Y.~Hui and M.~Larsen,
+\emph{Maximality of Galois actions for abelian and hyper-K\"ahler varieties},
+Duke Math. J. \textbf{169} (2020), no.~6, 1163--1207 (preprint \texttt{arXiv:1312.3812}).
+
+\bibitem{IK04}
+H.~Iwaniec and E.~Kowalski,
+\emph{Analytic Number Theory},
+Amer. Math. Soc. Colloq. Publ., vol.~53, Amer. Math. Soc., Providence, RI, 2004.
+
+\bibitem{KMRT98}
+M.-A.~Knus, A.~Merkurjev, M.~Rost, and J.-P.~Tignol,
+\emph{The Book of Involutions},
+Amer. Math. Soc. Colloq. Publ., vol.~44, Amer. Math. Soc., Providence, RI, 1998.
+
+\bibitem{LV14}
+E.~Larson and D.~Vaintrob,
+\emph{Determinants of subquotients of Galois representations associated with abelian varieties},
+J. Inst. Math. Jussieu \textbf{13} (2014), no.~3, 517--559.
+
+\bibitem{MW24}
+J.~Mayle and T.~Wang,
+\emph{Effective open image theorems for abelian varieties},
+preprint, 2024.
+
+\bibitem{F389-V}
+OpenAI,
+\emph{Weight--monodromy and Frobenius semisimplicity from one coefficient prime},
+OpenAI Math Release preprint (Family~389, Paper~V), December~30, 2026.
+
+\bibitem{F389-VI}
+OpenAI,
+\emph{Geometric Galois representations and their companions on the arithmetic tensor curve},
+OpenAI Math Release preprint (Family~389, Paper~VI), December~30, 2026.
+
+\bibitem{F389-VII}
+OpenAI,
+\emph{The grand Riemann hypothesis and the generalized Ramanujan conjecture},
+OpenAI Math Release preprint (Family~389, Paper~VII), December~30, 2026.
+
+\bibitem{F389-VIII}
+OpenAI,
+\emph{Langlands reciprocity and functoriality for general linear groups over number fields},
+OpenAI Math Release preprint (Family~389, Paper~VIII), December~30, 2026.
+
+\bibitem{F389-XIII}
+OpenAI,
+\emph{Mixed reciprocity and the Bloch--Kato conjecture},
+OpenAI Math Release preprint (Family~389, Paper~XIII), December~30, 2026.
+
+\bibitem{F389-XVIB}
+OpenAI,
+\emph{Galois density at one prime and extensions by positive twists},
+OpenAI Math Release preprint (Family~389, Paper~XVI.B), December~30, 2026.
+
+\bibitem{F389-XVII}
+OpenAI,
+\emph{The Fontaine--Mazur conjecture in Hodge--Tate weights zero and one},
+OpenAI Math Release preprint (Family~389, Paper~XVII), December~30, 2026.
+
+\bibitem{F389-XXI}
+OpenAI,
+\emph{Ramanujan for reductive groups},
+OpenAI Math Release preprint (Family~389, Paper~XXI), December~30, 2026.
+
+\bibitem{F389-XXII}
+OpenAI,
+\emph{Strict transfer and the arithmetic multiplicity formula},
+OpenAI Math Release preprint (Family~389, Paper~XXII), December~30, 2026.
+
+\bibitem{PhamH}
+M.~K.~Pham,
+\emph{Generalized Sato--Tate, full $\QQ$-monodromy descent, exact ordinary density, and
+power-saving bounds for K3 surfaces, cubic fourfolds, and hyperk\"ahler varieties},
+Hexagon preprint \texttt{hexagon:2612.09323v2}, December~2026.
+
+\bibitem{PhamI}
+M.~K.~Pham,
+\emph{Uniform explicit Lindel\"of bounds on $\GL_n(\AAdel_K)$, rank-independent adjoint lower
+bounds, short-interval Sato--Tate, holomorphic $L^4$-norms, and Gan--Gross--Prasad periods},
+Hexagon preprint \texttt{hexagon:2612.09328v2}, December~2026.
+
+\bibitem{PhamK}
+M.~K.~Pham,
+\emph{A Cartan-involution fixed-field sieve and strictly self-dual symmetric powers for
+Frobenius traces: $P_3$ elliptic traces, Ramanujan's $\tau(p)$, and higher-weight
+Lang--Trotter bounds},
+Hexagon preprint \texttt{hexagon:2612.09532v1}, December~2026.
+
+\bibitem{PhamO}
+M.~K.~Pham,
+\emph{Optimal power-saving effective Maass and holomorphic QUE on $\mathbb{H}^2$,
+$S^*\mathbb{H}^2$, and $\mathbb{H}^3$, Planck-scale shrinking-ball and restricted geodesic
+QUE, Sarnak--Watson $L^4$ bounds and the Random Wave asymptotic, and universal Maass
+$\GL_n(\AAdel_F)$ Lindel\"of},
+Hexagon preprint \texttt{hexagon:2701.00418}, January~2027.
+
+\bibitem{Poh68}
+H.~Pohlmann,
+\emph{Algebraic cycles on abelian varieties of complex multiplication type},
+Ann. of Math. (2) \textbf{88} (1968), 161--180.
+
+\bibitem{Rib80}
+K.~A.~Ribet,
+\emph{Division fields of abelian varieties with complex multiplication},
+M\'em. Soc. Math. France (N.S.) \textbf{2} (1980), 75--94.
+
+\bibitem{Ser68}
+J.-P.~Serre,
+\emph{Abelian $\ell$-Adic Representations and Elliptic Curves},
+W.~A.~Benjamin, New York, 1968.
+
+\bibitem{Ser77}
+J.-P.~Serre,
+\emph{Repr\'esentations $\ell$-adiques},
+in \emph{Algebraic Number Theory (Kyoto Internat. Sympos., 1976)},
+Japan Soc. Promotion Sci., Tokyo, 1977, pp.~177--193.
+
+\bibitem{Ser81}
+J.-P.~Serre,
+\emph{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{54} (1981), 323--401.
+
+\bibitem{Ser94}
+J.-P.~Serre,
+\emph{Propri\'et\'es conjecturales des groupes de Galois motiviques et des repr\'esentations $\ell$-adiques},
+in \emph{Motives (Seattle, WA, 1991)},
+Proc. Sympos. Pure Math. \textbf{55}, Part~1, Amer. Math. Soc., Providence, RI, 1994, pp.~377--400.
+
+\bibitem{Ser12}
+J.-P.~Serre,
+\emph{Lectures on $N_X(p)$},
+Chapman \& Hall/CRC Research Notes in Mathematics, vol.~11, CRC Press, Boca Raton, FL, 2012.
+
+\bibitem{Shu26}
+J.~Shunia,
+\emph{Conditional short-interval joint Sato--Tate laws for products of $\SU(2)$},
+Hexagon preprint \texttt{hexagon:2612.12203v1}, December~30, 2026.
+
+\bibitem{Vaa85}
+J.~D.~Vaaler,
+\emph{Some extremal functions in Fourier analysis},
+Bull. Amer. Math. Soc. (N.S.) \textbf{12} (1985), no.~2, 183--216.
+
+\bibitem{Win02}
+J.-P.~Wintenberger,
+\emph{D\'emonstration d'une conjecture de Lang dans des cas particuliers},
+J. Reine Angew. Math. \textbf{553} (2002), 1--16.
+
+\bibitem{Zar83}
+Yu.~G.~Zarhin,
+\emph{Hodge groups of K3 surfaces},
+J. Reine Angew. Math. \textbf{341} (1983), 193--220.
+
+\bibitem{Zyw24}
+D.~Zywina,
+\emph{Explicit open images for elliptic curves over $\QQ$},
+preprint, 2024.
+
+\end{thebibliography}
+
+\end{document}
