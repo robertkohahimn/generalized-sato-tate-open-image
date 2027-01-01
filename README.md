@@ -1,4 +1,4 @@
-# Conditional Generalized Sato–Tate for Smooth Proper Varieties and Reductive Automorphic Forms, Universal Compact-Lie Conductor Bounds, Multi-Dimensional Peter–Weyl Discrepancy, Calabi–Yau Lang–Trotter, and Motivic Adelic Open Image Classification
+# Conditional Generalized Sato–Tate for Smooth Proper Varieties and Reductive Automorphic Forms, Compact-Lie Conductor Bounds, Multi-Dimensional Peter–Weyl Discrepancy, Calabi–Yau Lang–Trotter, and Motivic Adelic Open Image Classification
 
 **Author:** Minh Khoa Pham (`Independent researcher`) · **Date:** January 2027 · **License:** CC BY 4.0  
 **Repository:** [`generalized-sato-tate-open-image`](https://github.com/robertkohahimn/generalized-sato-tate-open-image)  

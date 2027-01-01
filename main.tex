@@ -80,7 +80,7 @@
 
 \title[Conditional Generalized Sato--Tate, Discrepancy, and Open Image]{%
   Conditional Generalized Sato--Tate for Smooth Proper Varieties and\\
-  Reductive Automorphic Forms, Universal Compact-Lie Conductor Bounds,\\
+  Reductive Automorphic Forms, Compact-Lie Conductor Bounds,\\
   Multi-Dimensional Peter--Weyl Discrepancy, Calabi--Yau Lang--Trotter,\\
   and Motivic Adelic Open Image Classification}
 
@@ -121,13 +121,13 @@ motivic adelic open image obstructions:
   \item \textup{(Universal conductors and 4-tier / short-interval discrepancy.)}
   For arbitrary (possibly disconnected) compact Lie groups $K$ ($d=\dim K$, $r=\rank K^\circ$),
   we prove $a_v(\tau) \le (1+s_v(\rho))\dim(\tau) \le a_v(V)\dim(\tau)$ for $v \in S(\rho)$
-  ($a_v(\tau)=0$ outside $S(\rho)$), obtain $O(x^{-1/(d-r+2)}(\log x)^{2(r+2)/(d-r+2)})$ on
+  ($a_v(\tau)=0$ outside $S(\rho)$), obtain $O(x^{-1/(d-r+2)}\allowbreak(\log x)^{2(r+2)/(d-r+2)})$ on
   $\pi_0(K)$-invariant Weyl-chamber boxes via Barton--Montgomery--Vaaler telescoping (beating
   Bucur--Fit\'e--Kedlaya $1/(d+r)$, Amri $1/(d+1)$, and Chen $1/(d+7/2)$ for $r \ge 2$), prove
-  $O(x^{-1/(d+1)}(\log x)^{4/(d+1)})$ on finite-Minkowski regions of disconnected $K$, and
+  $O(x^{-1/(d+1)}\allowbreak(\log x)^{4/(d+1)})$ on finite-Minkowski regions of disconnected $K$, and
   extend all tiers to short intervals down to $H/(X^{1/2}(\log X)^A) \to \infty$.
   \item \textup{(Codimension-$c$ thin loci and Calabi--Yau Lang--Trotter.)}
-  We prove $O(\varepsilon^c x/\log x + x^{1-c/(d+c)}(\log x)^{(3c-d)/(d+c)})$ on codimension-$c$
+  We prove $O(\varepsilon^c x/\log x +\allowbreak x^{1-c/(d+c)}(\log x)^{(3c-d)/(d+c)})$ on codimension-$c$
   loci and Lipschitz trace bands (beating $\ell$-adic Artin-RH $x^{1-1/(d+2)}$ on nonzero
   traces, e.g.\ $x^{10/11}$ vs.\ $x^{11/12}$ on $\USp(4)$ mirror quintics), yielding Calabi--Yau
   Lang--Trotter, Atkin--Serre, supersingular, Galois-CM ordinary density, and reductive
@@ -263,7 +263,7 @@ preprints and our own earlier companion papers:
   $\SU(2)^k$. Theorem~\ref{thm:3} establishes the five-line universal conductor bound and a
   four-tier global and short-interval discrepancy hierarchy for \emph{arbitrary} (including
   disconnected and higher-rank simple) compact Lie groups $K$, achieving
-  $O(x^{-1/(d-r+2)}(\log x)^{2(r+2)/(d-r+2)})$ on Weyl-chamber eigenangle boxes.
+  $O(x^{-1/(d-r+2)}\allowbreak(\log x)^{2(r+2)/(d-r+2)})$ on Weyl-chamber eigenangle boxes.
   \item \emph{Wenxuan Chen}~\cite{Che26} (\texttt{hexagon:2612.09214v1}, Dec.~27, 2026),
   \emph{Mohammed Amin Amri}~\cite{Amr26} (\texttt{arXiv:2610.36464}, Oct.~2026), and
   \emph{Bucur--Fit\'e--Kedlaya}~\cite{BFK24} proved conditional effective Sato--Tate
@@ -1332,12 +1332,12 @@ gives $|A(u)| \ll_F X^{1/2}(\log X)^2 \le H\Delta_{X,H}$; for $4X^{1/2}(\log X)^
 applying the log-weighted bound on $[X, X+h]$ gives $|A(u)| \ll h(X^{1/2}(\log X)^A / h)^\alpha \le H\Delta_{X,H}$
 since the tier exponent $\alpha \in \{1, \frac{2}{d-r+2}, \frac{2}{d+1}\}$ satisfies $\alpha \le 1$.
 Hence Abel summation yields
-\[
+\begin{align*}
   \Bigl|\sum_{X < q_v \le X+H}\bigl(\one_\Omega(u_v)-\mu_K(\Omega)\bigr)\Bigr|
-  \;=\; \Bigl|\frac{A(X+H)}{\log(X+H)} + \int_X^{X+H}\frac{A(u)}{u(\log u)^2}\,du\Bigr|
-  \;\ll\; \frac{H\,\Delta_{X,H}}{\log X}\Bigl(1 + \frac{H}{X\log X}\Bigr)
+  &\;=\; \Bigl|\frac{A(X+H)}{\log(X+H)} + \int_X^{X+H}\frac{A(u)}{u(\log u)^2}\,du\Bigr|\\
+  &\;\ll\; \frac{H\,\Delta_{X,H}}{\log X}\Bigl(1 + \frac{H}{X\log X}\Bigr)
   \;\ll\; \frac{H}{\log X}\,\Delta_{X,H}.
-\]
+\end{align*}
 Dividing by $\pi_F(X+H) - \pi_F(X) \asymp_F H/\log X$ (since $H \ge 4X^{1/2}(\log X)^2$) yields
 $D_{X,H}(\Omega) \ll \Delta_{X,H}$ across all three tiers, even when $H \asymp X$. Notice that
 at $H = X$ all three bounds specialize to the global bounds of part~(b).
